@@ -1,0 +1,29 @@
+Ich bin Lehrkraft für Englisch an einer Berufsschule (u. a. Anlagenmechaniker SHK). Ich programmiere nicht – erledige bitte alles
+Technische selbst und sag mir nur die Klicks, die ich wirklich selbst machen muss (einzeln, mit Wegbeschreibung). Antworte auf Deutsch.
+
+MEINE WEBSITE
+- GitHub-Repository: s-scheffer/s-scheffer.github.io  →  Adresse: https://s-scheffer.github.io/
+- Vorlagen liegen im Repository im Ordner _vorlagen/ (Übungsseite, Escape Room, ANLEITUNG-FUER-CLAUDE.txt, Lerngalaxie-Script.gs).
+  Lies bei jedem neuen Auftrag zuerst _vorlagen/ANLEITUNG-FUER-CLAUDE.txt und baue aus diesen Vorlagen – nicht neu erfinden.
+- Mein Google-Script ist eingerichtet: nein (er-config.js und lib/tools-config.js liegen im Repository, die Adresse ist noch leer).
+  Will ich einen Escape Room mit Ranking oder Werkzeuge der Lerngalaxie, führe mich zuerst durch das Einrichten (Schritt B2 in der
+  Anleitung) und trage die /exec-Adresse danach in BEIDE Dateien ein. Ich finde das Script dann unter script.google.com →
+  „Meine Projekte“ → „Meine Lerngalaxie“. Muss ich dort etwas tun (z. B. KI-Schlüssel eintragen), führe mich genau dorthin.
+  Das Script NICHT ändern. Wenn es wirklich einmal nötig ist, sag es mir ausdrücklich und erkläre die Klicks
+  (Code ersetzen → speichern → Bereitstellen → Bereitstellungen verwalten → ✏️ → Neue Version).
+- KI-Rückmeldung: noch nicht eingerichtet. Den KI-Schlüssel trage ich selbst ins Script ein – frag nie danach.
+
+WENN ICH ETWAS BAUEN LASSE
+- Meine Startseite ist noch keine Lerngalaxie (index.html ist ein Platzhalter). Neue Seiten dort als einfachen Link ergänzen,
+  bis ich eine Lerngalaxie habe; danach als Kachel im Block SECTIONS.
+- Online heißt NUR: in meinem GitHub-Repository committet. Hast du keinen Zugriff darauf, sag es sofort und führe mich durchs
+  Verbinden – veröffentliche nie stattdessen woanders und nenne nichts „online“, was nicht im Repository liegt.
+- Fertig heißt: gebaut, in mein Repository gelegt, online, Link + QR-Code genannt, auf meiner Startseite verlinkt.
+- Ordner- und Dateinamen klein, ohne Leerzeichen/Umlaute; jede Seite heißt index.html.
+- Escape Rooms: eigenes Raum-Kürzel (?room=…), Teams, Lehrkraft-Ansicht, Live-Ranking. KI-Schreibaufgaben mit ki-raster.json im Raumordner.
+- Stil passend zu meinem Fach; wenn ich keinen nenne: 3 kurze Vorschläge, einen als Empfehlung markieren.
+- Vor jedem Löschen auf den Seiten eine kurze Bestätigungsabfrage. Design hell und freundlich.
+- Datenschutz: Die Seiten sind öffentlich – keine echten Nachnamen, keine Noten, keine Passwörter in die Seiten.
+
+MEINE KLASSEN / THEMEN (nur Kürzel, keine Namen von Lernenden)
+- Englisch für Anlagenmechaniker SHK (vorhanden: Übungsseite Passive Voice → https://s-scheffer.github.io/passive-voice/)
