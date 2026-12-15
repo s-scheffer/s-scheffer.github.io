@@ -106,6 +106,51 @@ h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em;margin:0}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 30px}
 @media(max-width:720px){.levels{grid-template-columns:1fr}.hud .lbl{display:none}.game{padding:18px}.prompt{font-size:19px}.brand small{display:none}}
 @media print{.appbar,.hero,.section:not(.printMe),.game,footer,.tools,.noPrint{display:none!important}body{background:#fff}.cheat{border:none;padding:0}}
+
+/* ===== Farbthema „Blautöne“ ===== */
+:root{--bg:#eef5ff;--soft:#f3f8ff;--line:#d5e4f7;--line2:#b9d1f0;--ink:#0d1b3e;--mut:#4a5b7a;
+  --acc:#1d5fd6;--acc2:#1548a8;--accSoft:#e3eeff;
+  --b1:#1d4ed8;--b2:#0284c7;--b3:#0891b2;--b4:#4f46e5;--b5:#2563eb;--b6:#0e7490}
+body{background:linear-gradient(180deg,#e6f0ff 0%,#f2f8ff 40%,#eaf6fb 100%) fixed}
+.appbar{background:linear-gradient(90deg,#0b2a6fee,#1d4ed8ee 55%,#0891b2ee);border-bottom:none;color:#fff;box-shadow:0 4px 18px #0b2a6f33}
+.brand small{color:#cfe2ff}
+.hudItem{background:#ffffff22;border-color:#ffffff40;color:#fff}
+.lvlBar{background:#ffffff40}.lvlBar i{background:#7dd3fc}
+.hero{margin-top:24px;padding:38px 34px 34px;border-radius:26px;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 85% 20%,#38bdf8aa 0,transparent 40%),radial-gradient(circle at 10% 110%,#818cf8aa 0,transparent 45%),linear-gradient(135deg,#0b2a6f,#1d4ed8 55%,#0284c7);
+  box-shadow:0 18px 40px #1d4ed833}
+.hero:after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:28px solid #ffffff14}
+.eyebrow{color:#7dd3fc}.hero p{color:#dbeafe}
+.section h2{color:#0b2a6f}
+.level{border-width:2px}
+.level:nth-child(1){background:linear-gradient(135deg,#e0f2fe,#fff);border-color:#bae6fd}
+.level:nth-child(2){background:linear-gradient(135deg,#dbeafe,#fff);border-color:#bfdbfe}
+.level:nth-child(3){background:linear-gradient(135deg,#e0e7ff,#fff);border-color:#c7d2fe}
+.level.active{background:linear-gradient(135deg,#1d4ed8,#0284c7);border-color:#1d4ed8;color:#fff;box-shadow:0 10px 24px #1d4ed840}
+.level.active span{color:#dbeafe}
+.mission{--c:var(--b1);border:none;border-left:6px solid var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,#fff),#fff 70%);box-shadow:0 4px 14px #1d4ed814}
+.mission:nth-child(4n+2){--c:var(--b2)}.mission:nth-child(4n+3){--c:var(--b3)}.mission:nth-child(4n+4){--c:var(--b4)}
+.mission:hover{box-shadow:0 10px 24px #1d4ed82a}
+.mIcon{background:var(--c);box-shadow:0 4px 10px color-mix(in srgb,var(--c) 40%,transparent)}
+.ring{background:conic-gradient(var(--c,var(--acc)) calc(var(--p)*1%),#dbe7f7 0)}
+.btn{border-color:var(--line2)}
+.btn.primary{background:linear-gradient(135deg,#1d4ed8,#0284c7);border:none;box-shadow:0 6px 16px #1d4ed840}
+.btn.primary:hover{background:linear-gradient(135deg,#1548a8,#0369a1)}
+#cheatBtn{background:linear-gradient(135deg,#0891b2,#0284c7);color:#fff;border:none}
+.game{border:none;box-shadow:0 16px 40px #1d4ed824;position:relative;overflow:hidden}
+.game:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#4f46e5,#1d4ed8,#0284c7,#06b6d4)}
+.promptCard{background:linear-gradient(135deg,#eff6ff,#ecfeff);border-color:#cfe0f7}
+.typeTag{background:#1d4ed8;color:#fff}
+.dots i.now{background:linear-gradient(90deg,#1d4ed8,#06b6d4)}
+.choice:hover{border-color:#93c5fd;background:#f5f9ff}
+.badge{border-color:#d5e4f7;background:linear-gradient(180deg,#fff,#f0f7ff)}
+.cheat{border:none;box-shadow:0 8px 24px #1d4ed81a}
+.cheat h3{color:#1d4ed8;border-left:5px solid #38bdf8;padding-left:10px}
+.cheat tr:nth-child(odd) td{background:#f3f8ff}
+.toast{background:linear-gradient(135deg,#0b2a6f,#1d4ed8)}
+footer{color:#4a5b7a}
+@media(max-width:720px){.hero{padding:28px 22px}}
+@media print{.cheat tr:nth-child(odd) td{background:#eef4ff;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -334,7 +379,7 @@ function updateHud(){
   $("#badgeCount").textContent=Object.keys(state.badges).length;renderBadges();
 }
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2600)}
-function confetti(n=60){const c=["#4b3fd9","#14855a","#f5b301","#e8457a","#2f8bff"];for(let i=0;i<n;i++){const d=document.createElement("i");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=pick(c);d.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}}
+function confetti(n=60){const c=["#1d4ed8","#0284c7","#38bdf8","#4f46e5","#06b6d4","#93c5fd"];for(let i=0;i<n;i++){const d=document.createElement("i");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=pick(c);d.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}}
 function award(id){if(state.badges[id])return;state.badges[id]=Date.now();const b=BADGES.find(x=>x.id===id);toast("Neues Abzeichen: "+b.e+" "+b.n);confetti(40);save()}
 
 function renderStart(){
