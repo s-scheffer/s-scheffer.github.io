@@ -14,8 +14,10 @@ MEINE WEBSITE
 - KI-Rückmeldung: noch nicht eingerichtet. Den KI-Schlüssel trage ich selbst ins Script ein – frag nie danach.
 
 WENN ICH ETWAS BAUEN LASSE
-- Meine Startseite ist noch keine Lerngalaxie (index.html ist ein Platzhalter). Neue Seiten dort als einfachen Link ergänzen,
-  bis ich eine Lerngalaxie habe; danach als Kachel im Block SECTIONS.
+- Meine Startseite ist jetzt eine Lerngalaxie: „Frau Scheffers Lernwelt“ (seit 15.12.2026). Neue Seiten als Kachel im Block
+  SECTIONS der index.html eintragen (Reiter „🔧 Meine SHK-Seiten“, id "meine"); Seiten für Lernende zusätzlich in academy/index.html.
+  Lehrkraft-Passwort der Startseite/Werkzeuge: noch das Start-Passwort (siehe Anleitung) – ändern lassen.
+  Sport-Seiten der Vorlage wurden entfernt; die Englisch-Seiten der Vorlage sind noch da.
 - Online heißt NUR: in meinem GitHub-Repository committet. Hast du keinen Zugriff darauf, sag es sofort und führe mich durchs
   Verbinden – veröffentliche nie stattdessen woanders und nenne nichts „online“, was nicht im Repository liegt.
 - Fertig heißt: gebaut, in mein Repository gelegt, online, Link + QR-Code genannt, auf meiner Startseite verlinkt.
@@ -27,3 +29,4 @@ WENN ICH ETWAS BAUEN LASSE
 
 MEINE KLASSEN / THEMEN (nur Kürzel, keine Namen von Lernenden)
 - Englisch für Anlagenmechaniker SHK (vorhanden: Übungsseite Passive Voice → https://s-scheffer.github.io/passive-voice/)
+  Escape Room „Grand Theft Pipes: Tomorrow Never Leaks“ (will & going to, Raum-Kürzel tnl) → https://s-scheffer.github.io/tomorrow-never-leaks/
