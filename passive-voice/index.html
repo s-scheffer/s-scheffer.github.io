@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  ÜBUNGSSEITEN-VORLAGE – Hinweis für Claude:
+  Eine einzige Datei, läuft ohne Server, ohne Konto, ohne Internet-Dienste (Fortschritt im Browser gespeichert).
+  ALLE Inhalte stehen im Block CONFIG weiter unten. Für eine neue Übungsseite normalerweise nur CONFIG austauschen
+  (Titel, Fach, Klasse, Themen, Aufgaben, Spickzettel, Texte) und die Farben in :root anpassen.
+  Die Beispielinhalte („Einheiten & Umrechnen“) sind nur ein Platzhalter – komplett ersetzen.
+  Details: ANLEITUNG-FUER-CLAUDE.txt
+-->
+<title>Passive Voice im Betrieb · Übungsseite</title>
+<style>
+:root{
+  --bg:#f2f6f8;--card:#fff;--soft:#f7fafb;--ink:#14202b;--mut:#5b6875;--line:#dde6eb;--line2:#cbd7de;
+  --acc:#0f6e8c;--acc2:#0b5670;--accSoft:#e1f1f6;--ok:#14855a;--okSoft:#e3f5ec;--bad:#c2410c;--badSoft:#fff0e6;
+  --gold:#b7791f;--goldSoft:#fff6df;--r:16px;
+  --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.01em;margin:0}
+.wrap{width:min(1080px,calc(100% - 32px));margin:0 auto}
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* App-Leiste: Level, XP, Serie, Abzeichen */
+.appbar{position:sticky;top:0;z-index:20;background:#f2f6f8e8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.appbarIn{display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{font:700 18px var(--serif);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font:600 12px var(--sans);color:var(--mut)}
+.hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hudItem{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.hudItem b{font-weight:800}
+.lvlBar{width:60px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.lvlBar i{display:block;height:100%;background:var(--acc);width:0;transition:width .5s}
+
+/* Startbereich */
+.hero{padding:44px 0 10px}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:8px 0 10px}
+.hero p{font-size:18px;color:var(--mut);max-width:640px;margin:0}
+.section{margin-top:34px}
+.section h2{font-size:26px;margin-bottom:4px}
+.section>p{margin:0 0 16px;color:var(--mut)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.level{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px 18px;transition:.15s}
+.level:hover{transform:translateY(-1px);border-color:var(--line2)}
+.level.active{border-color:var(--acc);background:var(--accSoft)}
+.level b{display:block;font-size:18px}.level span{color:var(--mut);font-size:14px}
+.missions{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.mission{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;transition:.15s}
+.mission:hover{transform:translateY(-1px);border-color:var(--line2);box-shadow:0 6px 18px #0000000d}
+.mIcon{font-size:28px;width:44px;height:44px;display:grid;place-items:center;background:var(--soft);border-radius:12px}
+.mission b{display:block;font-size:16px}.mission small{color:var(--mut)}
+.ring{--p:0;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring:after{content:attr(data-t);width:32px;height:32px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:11px;font-weight:800}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:700}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}.btn.primary:hover{background:var(--acc2)}
+.btn.ghost{background:transparent}
+
+/* Spiel */
+.game{scroll-margin-top:80px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;margin:28px 0;box-shadow:0 10px 30px #00000010}
+.gameHead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.gameHead h2{font-size:28px}.gameHead .meta{color:var(--mut);font-size:14px}
+.dots{display:flex;gap:6px;margin:4px 0 18px}.dots i{flex:1;height:7px;border-radius:9px;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.bad{background:#f0a37a}.dots i.now{background:var(--acc)}
+.promptCard{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:28px 22px;text-align:center}
+.typeTag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);background:var(--accSoft);border-radius:99px;padding:3px 10px;margin-bottom:12px}
+.prompt{font-size:22px;line-height:1.5}
+.blank{width:150px;font:inherit;font-size:20px;text-align:center;border:none;border-bottom:3px solid var(--acc);background:transparent;padding:2px 6px;outline:none}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:18px}
+.choice{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600;text-align:left}
+.choice:hover{border-color:var(--line2)}.choice.sel{border-color:var(--acc);background:var(--accSoft)}
+.choice.right{border-color:var(--ok);background:var(--okSoft)}.choice.wrong{border-color:var(--bad);background:var(--badSoft)}
+.sortList{display:flex;flex-direction:column;gap:8px;max-width:460px;margin:16px auto 0}
+.sortItem{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left}
+.sortItem span{flex:1;font-weight:600}.sortItem button{border:1px solid var(--line);background:var(--soft);border-radius:8px;width:34px;height:30px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.feedback{min-height:54px;margin-top:16px;border-radius:14px;padding:12px 16px;font-weight:600;display:none}
+.feedback.ok{display:block;background:var(--okSoft);color:var(--ok)}
+.feedback.bad{display:block;background:var(--badSoft);color:var(--bad)}
+.feedback.info{display:block;background:var(--goldSoft);color:var(--gold)}
+.feedback small{display:block;font-weight:500;color:var(--ink);margin-top:4px}
+.result{text-align:center;padding:10px 0}
+.stars{font-size:46px;letter-spacing:6px;margin:6px 0}
+.result h2{font-size:32px}.result p{color:var(--mut)}
+
+/* Abzeichen + Toast + Konfetti */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.badge .e{font-size:30px}.badge b{display:block;font-size:14px}.badge small{color:var(--mut);font-size:12px}
+.badge.locked{opacity:.35;filter:grayscale(1)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;box-shadow:0 10px 30px #0004;transition:transform .35s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:60;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}.pop{animation:pop .4s}
+
+/* Spickzettel */
+.cheat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.cheat h3{font-size:18px;margin:14px 0 6px}.cheat h3:first-child{margin-top:0}
+.cheat table{width:100%;border-collapse:collapse;font-size:15px}.cheat td,.cheat th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.cheat th{background:var(--soft)}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:40px 0 30px}
+@media(max-width:720px){.levels{grid-template-columns:1fr}.hud .lbl{display:none}.game{padding:18px}.prompt{font-size:19px}.brand small{display:none}}
+@media print{.appbar,.hero,.section:not(.printMe),.game,footer,.tools,.noPrint{display:none!important}body{background:#fff}.cheat{border:none;padding:0}}
+</style>
+</head>
+<body>
+
+<header class="appbar"><div class="wrap appbarIn">
+  <div class="brand" id="brand">Übungsseite<small></small></div>
+  <div class="hud">
+    <div class="hudItem" title="Dein Level">🎖️ <span class="lbl">Level</span> <b id="lvl">1</b><div class="lvlBar"><i id="lvlBar"></i></div></div>
+    <div class="hudItem" title="Erfahrungspunkte">⭐ <b id="xp">0</b><span class="lbl">XP</span></div>
+    <div class="hudItem" title="Richtige Antworten in Folge">🔥 <b id="streak">0</b></div>
+    <div class="hudItem" title="Abzeichen">🏅 <b id="badgeCount">0</b></div>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero" id="hero">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+  </section>
+
+  <section class="section">
+    <h2>1 · Wähle deinen Schwierigkeitsgrad</h2>
+    <p>Du kannst jederzeit wechseln. Höhere Stufen bringen mehr XP.</p>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <section class="section" id="missionSection">
+    <h2>2 · Wähle eine Mission</h2>
+    <p>Jede Mission hat <span id="roundLen">5</span> Aufgaben. Der Ring zeigt, wie viel du auf dieser Stufe schon geschafft hast.</p>
+    <div class="missions" id="missions"></div>
+    <div class="tools">
+      <button class="btn" id="cheatBtn">📄 Spickzettel ansehen</button>
+      <button class="btn ghost" id="resetBtn">↺ Fortschritt zurücksetzen</button>
+    </div>
+  </section>
+
+  <section class="game" id="game" hidden aria-live="polite"></section>
+
+  <section class="section">
+    <h2>Deine Abzeichen</h2>
+    <p>Sammle sie alle!</p>
+    <div class="badges" id="badges"></div>
+  </section>
+
+  <section class="section printMe" id="cheatSection" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+      <h2 id="cheatTitle">Spickzettel</h2>
+      <button class="btn noPrint" onclick="window.print()">🖨️ Drucken</button>
+    </div>
+    <div class="cheat" id="cheat"></div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   CONFIG – HIER alle Inhalte anpassen (Claude: nur diesen Block ersetzen)
+   Aufgabentypen:
+     {type:"gap",    q:"Text mit ___ Lücke", a:["Lösung","Alternative"], hint:"Tipp", explain:"Erklärung"}
+     {type:"choice", q:"Frage", options:["A","B","C"], a:0, hint:"…", explain:"…"}      (a = Index der richtigen Option)
+     {type:"truefalse", q:"Aussage", a:true, hint:"…", explain:"…"}
+     {type:"sort",   q:"Bringe in die richtige Reihenfolge", items:["1.","2.","3."], hint:"…", explain:"…"} (items in RICHTIGER Reihenfolge)
+   Jede Mission hat Aufgaben für die Stufen basis / standard / profi (je mind. so viele wie roundLength).
+   ===================================================================== */
+const CONFIG = {
+  storageKey: "passive-voice-bs2-englisch",
+  subject: "Englisch · Berufsschule 2. Lehrjahr",
+  title: "Passive Voice im Betrieb",
+  intro: "Teile werden geprüft, Bestellungen werden verschickt, Fehler werden gefunden: Im Berufsalltag ist das Passiv überall. Trainiere Schritt für Schritt, mit Tipps, Erklärungen und Abzeichen. Dein Fortschritt wird auf diesem Gerät gespeichert.",
+  teacher: "S. Scheffer",
+  roundLength: 5,
+  levels: {
+    basis:    {name:"Basis",    text:"Form sicher bilden",          xp:10, icon:"🌱"},
+    standard: {name:"Standard", text:"Typische Aufgaben",           xp:15, icon:"⚡"},
+    profi:    {name:"Profi",    text:"Knifflig, für Ehrgeizige",   xp:20, icon:"🏆"}
+  },
+  missions: [
+    { id:"form", icon:"🔧", title:"Die Passiv-Form", sub:"be + past participle",
+      basis:[
+        {type:"gap", q:"The car ___ (repair) every year.", a:["is repaired"], hint:"Present simple: is/are + 3. Form.", explain:"The car is repaired: is + repaired."},
+        {type:"gap", q:"The parts ___ (deliver) yesterday.", a:["were delivered"], hint:"Yesterday → was/were. „Parts“ ist Plural.", explain:"Past simple passive, Plural: were delivered."},
+        {type:"choice", q:"The invoice ___ by the accountant.", options:["is written","is writing","writes"], a:0, hint:"Passiv = be + 3. Form (write – wrote – written).", explain:"is written = Passiv. „is writing“ wäre Aktiv (Verlaufsform)."},
+        {type:"truefalse", q:"„The machines are cleaned every Friday.“ ist ein Passivsatz.", a:true, hint:"Suche: Form von be + 3. Form.", explain:"Richtig: are + cleaned."},
+        {type:"choice", q:"Die 3. Form (past participle) von „build“ ist …", options:["builded","built","building"], a:1, hint:"Unregelmäßiges Verb.", explain:"build – built – built."},
+        {type:"gap", q:"English ___ (speak) in many countries.", a:["is spoken"], hint:"speak – spoke – spoken.", explain:"English is spoken … (Present simple passive)."},
+        {type:"choice", q:"Welcher Satz steht im Passiv?", options:["The mechanic checks the brakes.","The brakes are checked by the mechanic.","The mechanic is checking the brakes."], a:1, hint:"Wer handelt, steht im Passiv hinten mit „by“.", explain:"The brakes are checked: be + 3. Form."}
+      ],
+      standard:[
+        {type:"gap", q:"The new software ___ (install) last week.", a:["was installed"], hint:"Last week → Past simple. „Software“ ist Singular.", explain:"was installed."},
+        {type:"choice", q:"These products ___ in Germany.", options:["are make","are made","is made"], a:1, hint:"Plural + 3. Form von make.", explain:"Products = Plural → are; make – made – made."},
+        {type:"gap", q:"The office ___ (not / clean) yesterday.", a:["was not cleaned","wasn't cleaned","wasn’t cleaned"], hint:"Verneinung: was + not + 3. Form.", explain:"The office was not (wasn’t) cleaned yesterday."},
+        {type:"truefalse", q:"„The order was send on Monday.“ ist korrekt.", a:false, hint:"Wie lautet die 3. Form von send?", explain:"Falsch: send – sent – sent → was sent."},
+        {type:"choice", q:"Die 3. Form von „choose“ ist …", options:["chose","choosed","chosen"], a:2, hint:"choose – chose – …", explain:"choose – chose – chosen."},
+        {type:"choice", q:"___ the tools checked every morning?", options:["Do","Are","Is"], a:1, hint:"Fragen im Passiv beginnen mit der Form von be.", explain:"Are the tools checked …? (tools = Plural)."},
+        {type:"sort", q:"Bring die Wörter in die richtige Reihenfolge.", items:["The","emails","are","answered","quickly."], hint:"Subjekt – be – 3. Form – Rest.", explain:"The emails are answered quickly."}
+      ],
+      profi:[
+        {type:"gap", q:"Mistakes ___ (make) when people are tired.", a:["are made"], hint:"Plural, allgemeine Aussage.", explain:"Mistakes are made …"},
+        {type:"choice", q:"The windows ___ by a storm last night.", options:["were broke","were broken","was broken"], a:1, hint:"break – broke – broken; windows = Plural.", explain:"were broken: Plural + 3. Form."},
+        {type:"truefalse", q:"„The meeting was hold in room 4.“ ist korrekt.", a:false, hint:"hold – held – …", explain:"Falsch: hold – held – held → was held."},
+        {type:"gap", q:"The results ___ (not / know) yet.", a:["are not known","aren't known","aren’t known"], hint:"know – knew – known; results = Plural.", explain:"The results are not known yet."},
+        {type:"sort", q:"Bilde die Frage.", items:["Where","are","the","spare parts","kept?"], hint:"Fragewort – be – Subjekt – 3. Form.", explain:"Where are the spare parts kept?"},
+        {type:"choice", q:"Welche 3. Form ist FALSCH?", options:["written","drived","taken"], a:1, hint:"drive ist unregelmäßig.", explain:"drive – drove – driven (nicht „drived“)."},
+        {type:"gap", q:"The building ___ (design) by a famous architect in 1990.", a:["was designed"], hint:"In 1990 → Past simple.", explain:"was designed."}
+      ]},
+    { id:"zeiten", icon:"⏱️", title:"Zeitformen im Passiv", sub:"present · past · perfect · future · modal",
+      basis:[
+        {type:"choice", q:"The trucks ___ every day. (present simple)", options:["are loaded","were loaded","will be loaded"], a:0, hint:"Every day → Gegenwart.", explain:"Present simple passive: are loaded."},
+        {type:"choice", q:"The contract ___ last month.", options:["is signed","was signed","has been signed"], a:1, hint:"Last month → Past simple.", explain:"was signed."},
+        {type:"gap", q:"The parcel ___ (deliver) tomorrow. (will-future)", a:["will be delivered"], hint:"will + be + 3. Form.", explain:"will be delivered."},
+        {type:"truefalse", q:"„has been repaired“ ist Present Perfect Passiv.", a:true, hint:"has/have + been + 3. Form.", explain:"Richtig: has been + repaired."},
+        {type:"choice", q:"The machine can ___ by one person.", options:["operate","be operated","operated"], a:1, hint:"Modalverb + be + 3. Form.", explain:"can be operated."},
+        {type:"gap", q:"The report has ___ (finish).", a:["been finished"], hint:"Present perfect passive: has + been + 3. Form.", explain:"The report has been finished."}
+      ],
+      standard:[
+        {type:"gap", q:"The new staff ___ (train) next week. (will-future)", a:["will be trained"], hint:"will + be + 3. Form.", explain:"will be trained."},
+        {type:"gap", q:"All orders ___ (process) since Monday. (present perfect)", a:["have been processed"], hint:"Since → Present perfect; orders = Plural.", explain:"have been processed."},
+        {type:"choice", q:"The safety rules must ___ .", options:["be followed","been followed","follow"], a:0, hint:"must + be + 3. Form.", explain:"must be followed."},
+        {type:"choice", q:"The goods ___ yesterday.", options:["have been checked","were checked","are checked"], a:1, hint:"Signalwort „yesterday“.", explain:"Yesterday → Past simple: were checked."},
+        {type:"truefalse", q:"„The car is being repaired at the moment.“ ist Present Progressive Passiv.", a:true, hint:"am/is/are + being + 3. Form.", explain:"Richtig: is being repaired."},
+        {type:"sort", q:"Bring die Wörter in die richtige Reihenfolge.", items:["The","customers","will","be","informed","by email."], hint:"will + be + 3. Form.", explain:"The customers will be informed by email."}
+      ],
+      profi:[
+        {type:"gap", q:"The new road ___ (build) at the moment. (present progressive)", a:["is being built"], hint:"is + being + 3. Form.", explain:"is being built."},
+        {type:"gap", q:"The documents ___ (sign) before the meeting started. (past perfect)", a:["had been signed"], hint:"had + been + 3. Form.", explain:"had been signed."},
+        {type:"choice", q:"The problem should ___ as soon as possible.", options:["be solve","be solved","been solved"], a:1, hint:"should + be + 3. Form.", explain:"should be solved."},
+        {type:"choice", q:"Our warehouse ___ twice since 2020.", options:["was extended","has been extended","is extended"], a:1, hint:"Since → Present perfect.", explain:"has been extended."},
+        {type:"truefalse", q:"„The parts will delivered tomorrow.“ ist korrekt.", a:false, hint:"Es fehlt ein Wort.", explain:"Falsch: will BE delivered."},
+        {type:"gap", q:"The machine ___ (service) when the alarm went off. (past progressive)", a:["was being serviced"], hint:"was + being + 3. Form.", explain:"was being serviced."},
+        {type:"sort", q:"Bring die Wörter in die richtige Reihenfolge.", items:["The","order","has","not","been","confirmed","yet."], hint:"has + not + been + 3. Form.", explain:"The order has not been confirmed yet."}
+      ]},
+    { id:"umformen", icon:"🔄", title:"Aktiv → Passiv", sub:"Objekt nach vorn · by-agent",
+      basis:[
+        {type:"choice", q:"Aktiv: „The mechanic repairs the car.“ → Passiv:", options:["The car is repaired by the mechanic.","The car repairs the mechanic.","The mechanic is repaired by the car."], a:0, hint:"Das Objekt (the car) wird Subjekt.", explain:"The car is repaired by the mechanic."},
+        {type:"gap", q:"Aktiv: „Tom writes the report.“ → The report ___ by Tom.", a:["is written"], hint:"Present simple → is + 3. Form.", explain:"The report is written by Tom."},
+        {type:"truefalse", q:"Im Passiv wird das Objekt des Aktivsatzes zum Subjekt.", a:true, hint:"The car (Objekt) → The car is repaired.", explain:"Richtig."},
+        {type:"choice", q:"Aktiv: „Anna opened the shop.“ → The shop ___ by Anna.", options:["is opened","was opened","opened"], a:1, hint:"Die Zeitform bleibt gleich: opened = Past simple.", explain:"was opened."},
+        {type:"gap", q:"Aktiv: „They clean the office every day.“ → The office ___ every day.", a:["is cleaned"], hint:"„They“ lässt man im Passiv weg.", explain:"The office is cleaned every day."},
+        {type:"choice", q:"Mit welchem Wort nennt man im Passiv, wer etwas tut?", options:["by","from","of"], a:0, hint:"… by the mechanic.", explain:"by + handelnde Person (by-agent)."}
+      ],
+      standard:[
+        {type:"gap", q:"Aktiv: „The boss sent the emails.“ → The emails ___ by the boss.", a:["were sent"], hint:"Past simple, Plural.", explain:"The emails were sent by the boss."},
+        {type:"choice", q:"Aktiv: „Someone has stolen my tools.“ → Passiv:", options:["My tools have been stolen.","My tools has been stolen.","My tools were stealing."], a:0, hint:"tools = Plural; Present perfect bleibt.", explain:"My tools have been stolen."},
+        {type:"truefalse", q:"„by someone“ oder „by people“ lässt man im Passiv meist weg.", a:true, hint:"Bringt die Info etwas?", explain:"Richtig: unwichtige oder unbekannte Personen nennt man nicht."},
+        {type:"gap", q:"Aktiv: „We will deliver the goods on Friday.“ → The goods ___ on Friday.", a:["will be delivered"], hint:"will + be + 3. Form.", explain:"The goods will be delivered on Friday."},
+        {type:"choice", q:"Aktiv: „The trainer explains the machine to the apprentices.“ → The machine ___ to the apprentices.", options:["is explained","was explained","explains"], a:0, hint:"Zeitform: explains = Present simple.", explain:"is explained."},
+        {type:"sort", q:"Forme ins Passiv um: „The company employs 200 people.“", items:["200 people","are","employed","by","the company."], hint:"Objekt nach vorn.", explain:"200 people are employed by the company."}
+      ],
+      profi:[
+        {type:"gap", q:"Aktiv: „They are painting the workshop.“ → The workshop ___.", a:["is being painted"], hint:"Verlaufsform: is + being + 3. Form.", explain:"The workshop is being painted."},
+        {type:"gap", q:"Aktiv: „You must wear safety glasses.“ → Safety glasses ___.", a:["must be worn"], hint:"wear – wore – worn.", explain:"Safety glasses must be worn."},
+        {type:"choice", q:"Aktiv: „The manager gave the apprentice a certificate.“ → Passiv (Person als Subjekt):", options:["The apprentice was given a certificate.","The apprentice was gave a certificate.","The apprentice gave a certificate."], a:0, hint:"give – gave – given.", explain:"The apprentice was given a certificate."},
+        {type:"choice", q:"Aktiv: „Nobody has answered the phone.“ → Passiv:", options:["The phone has not been answered.","The phone has been not answered by nobody.","The phone has answered nobody."], a:0, hint:"„Nobody“ wird zu „not“.", explain:"The phone has not been answered."},
+        {type:"truefalse", q:"„People say that the company is moving.“ → „The company is said to be moving.“ ist korrekt.", a:true, hint:"Typisch für Berichte: is said to …", explain:"Richtig: is said to + Infinitiv."},
+        {type:"gap", q:"Aktiv: „They had finished the job before noon.“ → The job ___ before noon.", a:["had been finished"], hint:"Past perfect: had + been + 3. Form.", explain:"The job had been finished before noon."},
+        {type:"sort", q:"Passiv: „Someone will collect the rubbish tomorrow.“", items:["The rubbish","will","be","collected","tomorrow."], hint:"will + be + 3. Form.", explain:"The rubbish will be collected tomorrow."}
+      ]},
+    { id:"betrieb", icon:"🏭", title:"Passiv im Betrieb", sub:"Abläufe · E-Mails · Schilder",
+      basis:[
+        {type:"choice", q:"Prozessbeschreibung: First, the wood ___ .", options:["is cut","cuts","cutting"], a:0, hint:"Der Vorgang ist wichtig, nicht die Person.", explain:"First, the wood is cut. (cut – cut – cut)"},
+        {type:"gap", q:"E-Mail: Your order ___ (ship) yesterday.", a:["was shipped"], hint:"Yesterday → was + 3. Form.", explain:"Your order was shipped yesterday."},
+        {type:"truefalse", q:"In Prozessbeschreibungen nimmt man oft das Passiv, weil der Vorgang wichtiger ist als die Person.", a:true, hint:"Wer schneidet das Holz? Egal!", explain:"Richtig."},
+        {type:"choice", q:"Schild in der Werkstatt: „Smoking is not ___ .“", options:["allow","allowed","allowing"], a:1, hint:"is + 3. Form.", explain:"Smoking is not allowed."},
+        {type:"gap", q:"Visitors ___ (ask) to wait at the reception.", a:["are asked"], hint:"Visitors = Plural.", explain:"Visitors are asked to wait …"},
+        {type:"choice", q:"„Breakfast is served from 7 to 10.“ Wer serviert?", options:["Wird nicht gesagt, ist unwichtig.","Die Gäste.","Der Frühstücksraum."], a:0, hint:"Gibt es ein „by …“?", explain:"Im Passiv bleibt die handelnde Person oft ungenannt."}
+      ],
+      standard:[
+        {type:"sort", q:"Bring den Ablauf in die richtige Reihenfolge.", items:["The order is received.","The goods are packed.","The parcel is shipped.","The invoice is paid."], hint:"Vom Eingang der Bestellung bis zur Bezahlung.", explain:"received → packed → shipped → paid."},
+        {type:"gap", q:"Please note: The office ___ (close) on 24 December. (will-future)", a:["will be closed"], hint:"will + be + 3. Form.", explain:"The office will be closed on 24 December."},
+        {type:"choice", q:"E-Mail: „We are sorry that your order ___ yet.“", options:["has not been delivered","has not delivered","is not deliver"], a:0, hint:"yet → Present perfect.", explain:"has not been delivered."},
+        {type:"gap", q:"Then the metal ___ (heat) to 800 °C.", a:["is heated"], hint:"Prozessbeschreibung: Present simple passive.", explain:"Then the metal is heated to 800 °C."},
+        {type:"truefalse", q:"„All visitors must be registered at the gate.“ ist korrekt.", a:true, hint:"must + be + 3. Form.", explain:"Richtig."},
+        {type:"choice", q:"Anleitung: „The protective cover must ___ before use.“", options:["be remove","be removed","removed"], a:1, hint:"must + be + 3. Form.", explain:"must be removed."}
+      ],
+      profi:[
+        {type:"gap", q:"Your complaint ___ (forward) to our technical department. (present perfect)", a:["has been forwarded"], hint:"has + been + 3. Form.", explain:"Your complaint has been forwarded …"},
+        {type:"choice", q:"Prüfbericht: „During the inspection, three faults ___ .“", options:["were found","were finded","have found"], a:0, hint:"find – found – found.", explain:"three faults were found."},
+        {type:"gap", q:"The machine must ___ (switch off) before cleaning.", a:["be switched off"], hint:"must + be + 3. Form + off.", explain:"The machine must be switched off before cleaning."},
+        {type:"sort", q:"Prozess in der Bäckerei: Bring die Schritte in die richtige Reihenfolge.", items:["The flour is mixed with water.","The dough is left to rise.","The bread is baked.","The bread is sold."], hint:"Vom Mehl bis zum Verkauf.", explain:"mixed → left to rise → baked → sold."},
+        {type:"truefalse", q:"„The new apprentices are being shown around the company today.“ ist korrekt.", a:true, hint:"are + being + 3. Form (show – showed – shown).", explain:"Richtig: Present progressive passive."},
+        {type:"choice", q:"Welcher Satz klingt in einer Geschäfts-E-Mail am professionellsten?", options:["We messed up your order.","A mistake was made with your order.","Somebody made your order wrong."], a:1, hint:"Passiv wirkt sachlich und höflich.", explain:"A mistake was made: sachlich, ohne Schuldzuweisung."},
+        {type:"gap", q:"It ___ (expect) that prices will rise next year.", a:["is expected"], hint:"It is + 3. Form + that …", explain:"It is expected that …"}
+      ]}
+  ],
+  cheatsheet: [
+    {title:"So bildest du das Passiv", rows:[["Regel","Form von be + 3. Form (past participle)"],["Beispiel","The car is repaired."],["Wer handelt?","… by the mechanic (nur wenn wichtig)"]]},
+    {title:"Zeitformen", rows:[["Present simple","am/is/are + 3. Form","The parts are checked."],["Past simple","was/were + 3. Form","The parts were checked."],["Present perfect","has/have been + 3. Form","The parts have been checked."],["will-future","will be + 3. Form","The parts will be checked."],["Modalverb","can/must/should be + 3. Form","The parts must be checked."],["Present progressive","am/is/are being + 3. Form","The parts are being checked."],["Past perfect","had been + 3. Form","The parts had been checked."]]},
+    {title:"Aktiv → Passiv in 4 Schritten", rows:[["1.","Objekt des Aktivsatzes wird Subjekt"],["2.","Zeitform übernehmen und passende Form von be wählen"],["3.","Verb in die 3. Form setzen"],["4.","Handelnde Person mit by anhängen oder weglassen"]]},
+    {title:"Wichtige 3. Formen", rows:[["build – built","send – sent","make – made"],["write – written","take – taken","give – given"],["choose – chosen","hold – held","steal – stolen"],["break – broken","know – known","wear – worn"]]},
+    {title:"Wann nutze ich das Passiv im Beruf?", rows:[["Abläufe beschreiben","The wood is cut."],["Höfliche E-Mails","A mistake was made."],["Schilder und Regeln","Smoking is not allowed."]]}
+  ],
+  wrongMsgs: ["Knapp daneben, schau dir den Tipp an!","Fast! Versuch’s noch einmal.","Kein Problem, Fehler sind zum Lernen da.","Nicht ganz. Du schaffst das!","Prüf die Zeitform und die 3. Form."],
+  rightMsgs: ["Richtig! 🎉","Stark! 💪","Genau so! ✅","Super gemacht! ⭐","Volltreffer! 🎯"],
+  levelNames: ["Neuling","Azubi","Azubi mit Plan","Fachkraft","Profi","Meister:in","Passiv-Legende"]
+};
+/* ===================== Ende CONFIG – ab hier Technik ===================== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().trim().replace(/\s+/g,' ').replace(/[.!?]$/,'').replace(/(\d)\s+(?=\d{3}\b)/g,'$1').replace(/,/g,'.');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const BADGES=[
+  {id:"first",e:"🌱",n:"Erster Treffer",d:"Erste richtige Antwort"},
+  {id:"streak5",e:"🔥",n:"Heiße Serie",d:"5 richtig in Folge"},
+  {id:"streak10",e:"🚀",n:"Unaufhaltsam",d:"10 richtig in Folge"},
+  {id:"perfect",e:"💎",n:"Fehlerfrei",d:"Eine Mission ohne Fehler"},
+  {id:"allBasis",e:"🧩",n:"Fundament",d:"Alle Missionen auf Basis"},
+  {id:"profi",e:"🏆",n:"Profi",d:"Eine Profi-Mission geschafft"},
+  {id:"xp500",e:"⭐",n:"500 XP",d:"500 Erfahrungspunkte"},
+  {id:"master",e:"👑",n:"Meisterstück",d:"Alle Missionen auf allen Stufen"}
+];
+const fresh={xp:0,level:"basis",done:{},badges:{},bestStreak:0};
+let state;try{state={...fresh,...JSON.parse(localStorage.getItem(CONFIG.storageKey)||"{}")}}catch(e){state={...fresh}}
+let streak=0, run=null;
+function save(){try{localStorage.setItem(CONFIG.storageKey,JSON.stringify(state))}catch(e){}updateHud()}
+
+function lvlInfo(xp){const per=100;const l=Math.floor(xp/per)+1;return{l,pct:(xp%per)/per*100,name:CONFIG.levelNames[Math.min(l-1,CONFIG.levelNames.length-1)]}}
+function updateHud(){
+  const i=lvlInfo(state.xp);$("#lvl").textContent=i.l;$("#lvlBar").style.width=i.pct+"%";
+  $("#lvl").parentElement.title="Level "+i.l+" · "+i.name;
+  $("#xp").textContent=state.xp;$("#streak").textContent=streak;
+  $("#badgeCount").textContent=Object.keys(state.badges).length;renderBadges();
+}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),2600)}
+function confetti(n=60){const c=["#4b3fd9","#14855a","#f5b301","#e8457a","#2f8bff"];for(let i=0;i<n;i++){const d=document.createElement("i");d.className="confetti";d.style.left=Math.random()*100+"vw";d.style.background=pick(c);d.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}}
+function award(id){if(state.badges[id])return;state.badges[id]=Date.now();const b=BADGES.find(x=>x.id===id);toast("Neues Abzeichen: "+b.e+" "+b.n);confetti(40);save()}
+
+function renderStart(){
+  document.title=CONFIG.title+" · Übungsseite";
+  $("#brand").innerHTML=esc(CONFIG.title)+"<small>"+esc(CONFIG.subject)+"</small>";
+  $("#eyebrow").textContent=CONFIG.subject;$("#title").textContent=CONFIG.title;$("#intro").textContent=CONFIG.intro;
+  $("#roundLen").textContent=CONFIG.roundLength;
+  $("#footer").textContent=CONFIG.teacher+" · "+CONFIG.subject;
+  $("#levels").innerHTML=Object.entries(CONFIG.levels).map(([k,v])=>`<button class="level ${state.level===k?'active':''}" data-l="${k}"><b>${v.icon} ${esc(v.name)}</b><span>${esc(v.text)} · +${v.xp} XP</span></button>`).join("");
+  document.querySelectorAll(".level").forEach(b=>b.onclick=()=>{state.level=b.dataset.l;save();renderStart()});
+  $("#missions").innerHTML=CONFIG.missions.map(m=>{const p=state.done[m.id+"-"+state.level]||0;return `<button class="mission" data-m="${m.id}"><span class="mIcon">${m.icon}</span><span><b>${esc(m.title)}</b><small>${esc(m.sub||"")}</small></span><span class="ring" style="--p:${p}" data-t="${p}%"></span></button>`}).join("");
+  document.querySelectorAll(".mission").forEach(b=>b.onclick=()=>startMission(b.dataset.m));
+  $("#cheatTitle").textContent="Spickzettel · "+CONFIG.title;
+  $("#cheat").innerHTML=CONFIG.cheatsheet.map(s=>`<h3>${esc(s.title)}</h3><table>${s.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`).join("");
+  updateHud();
+}
+function renderBadges(){$("#badges").innerHTML=BADGES.map(b=>`<div class="badge ${state.badges[b.id]?'':'locked'}"><div class="e">${b.e}</div><b>${b.n}</b><small>${b.d}</small></div>`).join("")}
+
+function startMission(id){
+  const m=CONFIG.missions.find(x=>x.id===id);const pool=m[state.level]||[];
+  run={m,qs:shuffle(pool).slice(0,CONFIG.roundLength),i:0,results:[],tries:0,hint:false};
+  $("#game").hidden=false;showQ();$("#game").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function header(){const lv=CONFIG.levels[state.level];return `<div class="gameHead"><div><div class="meta">${run.m.icon} ${esc(lv.name)} · Aufgabe ${run.i+1} von ${run.qs.length}</div><h2>${esc(run.m.title)}</h2></div><button class="btn ghost" id="quit">✕ Beenden</button></div><div class="dots">${run.qs.map((_,k)=>`<i class="${k<run.i?(run.results[k]?'ok':'bad'):k===run.i?'now':''}"></i>`).join("")}</div>`}
+const TYPE={gap:"Lücke füllen",choice:"Auswählen",truefalse:"Richtig oder falsch?",sort:"Sortieren"};
+function showQ(){
+  const q=run.qs[run.i];run.tries=0;run.hint=false;run.sel=null;
+  let body="";
+  if(q.type==="gap"){const parts=esc(q.q).split("___");body=`<div class="prompt">${parts[0]}<input class="blank" id="ans" autocomplete="off" aria-label="Antwort">${parts[1]||""}</div>`}
+  else if(q.type==="choice"){run.order=shuffle(q.options.map((o,k)=>k));body=`<div class="prompt">${esc(q.q)}</div><div class="choices">${run.order.map(k=>`<button class="choice" data-k="${k}">${esc(q.options[k])}</button>`).join("")}</div>`}
+  else if(q.type==="truefalse"){body=`<div class="prompt">${esc(q.q)}</div><div class="choices"><button class="choice" data-k="1">✔ Richtig</button><button class="choice" data-k="0">✘ Falsch</button></div>`}
+  else if(q.type==="sort"){run.cur=shuffle(q.items);if(run.cur.join()===q.items.join())run.cur.reverse();body=`<div class="prompt">${esc(q.q)}</div><div class="sortList" id="sortList"></div>`}
+  $("#game").innerHTML=header()+`<div class="promptCard"><span class="typeTag">${TYPE[q.type]}</span>${body}</div><div class="feedback" id="fb"></div><div class="actions"><button class="btn" id="hintBtn">💡 Tipp</button><button class="btn primary" id="check">Prüfen</button></div>`;
+  $("#quit").onclick=()=>{$("#game").hidden=true;renderStart()};
+  $("#hintBtn").onclick=()=>{run.hint=true;fb("info","💡 "+esc(q.hint||"Lies die Aufgabe noch einmal genau."))};
+  $("#check").onclick=check;
+  if(q.type==="gap"){const a=$("#ans");a.focus();a.onkeydown=e=>{if(e.key==="Enter")check()}}
+  if(q.type==="choice"||q.type==="truefalse")document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{document.querySelectorAll(".choice").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");run.sel=+b.dataset.k});
+  if(q.type==="sort")drawSort();
+}
+function drawSort(){$("#sortList").innerHTML=run.cur.map((t,k)=>`<div class="sortItem"><b>${k+1}.</b><span>${esc(t)}</span><button data-k="${k}" data-d="-1" aria-label="nach oben">▲</button><button data-k="${k}" data-d="1" aria-label="nach unten">▼</button></div>`).join("");
+  document.querySelectorAll(".sortItem button").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,j=k+ +b.dataset.d;if(j<0||j>=run.cur.length)return;[run.cur[k],run.cur[j]]=[run.cur[j],run.cur[k]];drawSort()})}
+function fb(cls,html){const el=$("#fb");el.className="feedback "+cls;el.innerHTML=html}
+function isRight(q){
+  if(q.type==="gap"){const v=norm($("#ans").value);if(!v)return null;return q.a.some(x=>norm(x)===v)}
+  if(q.type==="choice"){if(run.sel===null)return null;return run.sel===q.a}
+  if(q.type==="truefalse"){if(run.sel===null)return null;return (run.sel===1)===q.a}
+  if(q.type==="sort")return run.cur.join("|")===q.items.join("|");
+}
+function solution(q){return q.type==="gap"?q.a[0]:q.type==="choice"?q.options[q.a]:q.type==="truefalse"?(q.a?"Richtig":"Falsch"):q.items.join(" → ")}
+function check(){
+  const q=run.qs[run.i];const r=isRight(q);
+  if(r===null){fb("info","Bitte zuerst eine Antwort eingeben oder auswählen.");return}
+  run.tries++;
+  if(r){
+    streak++;state.bestStreak=Math.max(state.bestStreak,streak);
+    let gain=CONFIG.levels[state.level].xp;if(run.tries>1||run.hint)gain=Math.round(gain/2);if(streak>=3)gain+=5;
+    state.xp+=gain;run.results[run.i]=run.tries===1;
+    fb("ok",pick(CONFIG.rightMsgs)+` <span style="float:right">+${gain} XP${streak>=3?" · 🔥 Serie!":""}</span><small>${esc(q.explain||"")}</small>`);
+    award("first");if(streak>=5)award("streak5");if(streak>=10)award("streak10");if(state.xp>=500)award("xp500");
+    $("#xp").parentElement.classList.remove("pop");void $("#xp").offsetWidth;$("#xp").parentElement.classList.add("pop");
+    save();next();
+  }else{
+    streak=0;updateHud();
+    if(run.tries<2){fb("bad",esc(pick(CONFIG.wrongMsgs))+`<small>💡 ${esc(q.hint||"")}</small>`);
+      if(q.type==="choice"||q.type==="truefalse"){document.querySelectorAll(".choice.sel").forEach(b=>{b.classList.add("wrong");b.classList.remove("sel")});run.sel=null}}
+    else{run.results[run.i]=false;fb("bad",`Die Lösung ist: <b>${esc(solution(q))}</b><small>${esc(q.explain||"")}</small>`);
+      if(q.type==="choice"||q.type==="truefalse")document.querySelectorAll(".choice").forEach(b=>{const k=+b.dataset.k;if(q.type==="choice"?k===q.a:(k===1)===q.a)b.classList.add("right")});
+      next()}
+  }
+}
+function next(){const b=$("#check");b.textContent=run.i+1<run.qs.length?"Weiter →":"Auswertung";$("#hintBtn").hidden=true;
+  b.onclick=()=>{run.i++;run.i<run.qs.length?showQ():finish()};b.focus()}
+function finish(){
+  const ok=run.results.filter(Boolean).length,n=run.qs.length,pct=Math.round(ok/n*100);
+  const key=run.m.id+"-"+state.level;state.done[key]=Math.max(state.done[key]||0,pct);
+  if(pct===100)award("perfect");if(state.level==="profi"&&pct>=60)award("profi");
+  if(CONFIG.missions.every(m=>(state.done[m.id+"-basis"]||0)>=60))award("allBasis");
+  if(CONFIG.missions.every(m=>Object.keys(CONFIG.levels).every(l=>(state.done[m.id+"-"+l]||0)>=60)))award("master");
+  save();const stars=pct>=90?3:pct>=60?2:pct>=30?1:0;if(stars>=2)confetti();
+  const msg=stars===3?"Hervorragend!":stars===2?"Gut gemacht!":stars===1?"Ein Anfang – nochmal üben lohnt sich!":"Nicht aufgeben – schau in den Spickzettel und versuch es erneut.";
+  $("#game").innerHTML=`<div class="result"><div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div><h2>${msg}</h2><p>${ok} von ${n} beim ersten Versuch richtig · Level ${lvlInfo(state.xp).l} (${esc(lvlInfo(state.xp).name)})</p><div class="actions"><button class="btn primary" id="again">↻ Nochmal</button><button class="btn" id="back">Andere Mission</button></div></div>`;
+  $("#again").onclick=()=>startMission(run.m.id);$("#back").onclick=()=>{$("#game").hidden=true;renderStart();$("#missionSection").scrollIntoView({behavior:"smooth"})};
+}
+$("#cheatBtn").onclick=()=>{const s=$("#cheatSection");s.hidden=!s.hidden;if(!s.hidden)s.scrollIntoView({behavior:"smooth"})};
+$("#resetBtn").onclick=()=>{if(confirm("Wirklich den ganzen Fortschritt löschen?")){state={...fresh};streak=0;save();renderStart()}};
+renderStart();
+</script>
+</body>
+</html>
