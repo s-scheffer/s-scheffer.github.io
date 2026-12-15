@@ -10,7 +10,7 @@
   Die Beispielinhalte („Einheiten & Umrechnen“) sind nur ein Platzhalter – komplett ersetzen.
   Details: ANLEITUNG-FUER-CLAUDE.txt
 -->
-<title>Passive Voice im Betrieb · Übungsseite</title>
+<title>Passive Voice für Anlagenmechaniker · Übungsseite</title>
 <style>
 :root{
   --bg:#f2f6f8;--card:#fff;--soft:#f7fafb;--ink:#14202b;--mut:#5b6875;--line:#dde6eb;--line2:#cbd7de;
@@ -219,9 +219,9 @@ footer{color:#4a5b7a}
    ===================================================================== */
 const CONFIG = {
   storageKey: "passive-voice-bs2-englisch",
-  subject: "Englisch · Berufsschule 2. Lehrjahr",
-  title: "Passive Voice im Betrieb",
-  intro: "Teile werden geprüft, Bestellungen werden verschickt, Fehler werden gefunden: Im Berufsalltag ist das Passiv überall. Trainiere Schritt für Schritt, mit Tipps, Erklärungen und Abzeichen. Dein Fortschritt wird auf diesem Gerät gespeichert.",
+  subject: "Englisch · Berufsschule 2. Lehrjahr · Anlagenmechaniker SHK",
+  title: "Passive Voice für Anlagenmechaniker",
+  intro: "Rohre werden verlegt, Heizungen werden gewartet, Lecks werden gefunden: Auf der Baustelle und in Kunden-Mails ist das Passiv überall. Trainiere Schritt für Schritt, mit Tipps, Erklärungen und Abzeichen. Dein Fortschritt wird auf diesem Gerät gespeichert.",
   teacher: "S. Scheffer",
   roundLength: 5,
   levels: {
@@ -232,120 +232,121 @@ const CONFIG = {
   missions: [
     { id:"form", icon:"🔧", title:"Die Passiv-Form", sub:"be + past participle",
       basis:[
-        {type:"gap", q:"The car ___ (repair) every year.", a:["is repaired"], hint:"Present simple: is/are + 3. Form.", explain:"The car is repaired: is + repaired."},
-        {type:"gap", q:"The parts ___ (deliver) yesterday.", a:["were delivered"], hint:"Yesterday → was/were. „Parts“ ist Plural.", explain:"Past simple passive, Plural: were delivered."},
-        {type:"choice", q:"The invoice ___ by the accountant.", options:["is written","is writing","writes"], a:0, hint:"Passiv = be + 3. Form (write – wrote – written).", explain:"is written = Passiv. „is writing“ wäre Aktiv (Verlaufsform)."},
-        {type:"truefalse", q:"„The machines are cleaned every Friday.“ ist ein Passivsatz.", a:true, hint:"Suche: Form von be + 3. Form.", explain:"Richtig: are + cleaned."},
-        {type:"choice", q:"Die 3. Form (past participle) von „build“ ist …", options:["builded","built","building"], a:1, hint:"Unregelmäßiges Verb.", explain:"build – built – built."},
-        {type:"gap", q:"English ___ (speak) in many countries.", a:["is spoken"], hint:"speak – spoke – spoken.", explain:"English is spoken … (Present simple passive)."},
-        {type:"choice", q:"Welcher Satz steht im Passiv?", options:["The mechanic checks the brakes.","The brakes are checked by the mechanic.","The mechanic is checking the brakes."], a:1, hint:"Wer handelt, steht im Passiv hinten mit „by“.", explain:"The brakes are checked: be + 3. Form."}
+        {type:"gap", q:"The boiler ___ (service) every year.", a:["is serviced"], hint:"Present simple: is/are + 3. Form. boiler = Heizkessel", explain:"The boiler is serviced: is + serviced."},
+        {type:"gap", q:"The new pipes ___ (deliver) yesterday.", a:["were delivered"], hint:"Yesterday → was/were. „Pipes“ ist Plural.", explain:"Past simple passive, Plural: were delivered."},
+        {type:"choice", q:"The pressure test ___ by the fitter.", options:["is done","is doing","does"], a:0, hint:"Passiv = be + 3. Form (do – did – done). pressure test = Druckprüfung", explain:"is done = Passiv. „is doing“ wäre Aktiv (Verlaufsform)."},
+        {type:"truefalse", q:"„The radiators are bled every autumn.“ ist ein Passivsatz.", a:true, hint:"Suche: Form von be + 3. Form. to bleed = entlüften", explain:"Richtig: are + bled (bleed – bled – bled)."},
+        {type:"choice", q:"Die 3. Form (past participle) von „lay“ (Rohre verlegen) ist …", options:["layed","laid","laying"], a:1, hint:"Unregelmäßiges Verb.", explain:"lay – laid – laid."},
+        {type:"gap", q:"Copper pipes ___ (use) in many houses.", a:["are used"], hint:"copper = Kupfer; Plural.", explain:"Copper pipes are used … (Present simple passive)."},
+        {type:"choice", q:"Welcher Satz steht im Passiv?", options:["The fitter checks the valves.","The valves are checked by the fitter.","The fitter is checking the valves."], a:1, hint:"Wer handelt, steht im Passiv hinten mit „by“. valve = Ventil", explain:"The valves are checked: be + 3. Form."}
       ],
       standard:[
-        {type:"gap", q:"The new software ___ (install) last week.", a:["was installed"], hint:"Last week → Past simple. „Software“ ist Singular.", explain:"was installed."},
-        {type:"choice", q:"These products ___ in Germany.", options:["are make","are made","is made"], a:1, hint:"Plural + 3. Form von make.", explain:"Products = Plural → are; make – made – made."},
-        {type:"gap", q:"The office ___ (not / clean) yesterday.", a:["was not cleaned","wasn't cleaned","wasn’t cleaned"], hint:"Verneinung: was + not + 3. Form.", explain:"The office was not (wasn’t) cleaned yesterday."},
-        {type:"truefalse", q:"„The order was send on Monday.“ ist korrekt.", a:false, hint:"Wie lautet die 3. Form von send?", explain:"Falsch: send – sent – sent → was sent."},
-        {type:"choice", q:"Die 3. Form von „choose“ ist …", options:["chose","choosed","chosen"], a:2, hint:"choose – chose – …", explain:"choose – chose – chosen."},
-        {type:"choice", q:"___ the tools checked every morning?", options:["Do","Are","Is"], a:1, hint:"Fragen im Passiv beginnen mit der Form von be.", explain:"Are the tools checked …? (tools = Plural)."},
-        {type:"sort", q:"Bring die Wörter in die richtige Reihenfolge.", items:["The","emails","are","answered","quickly."], hint:"Subjekt – be – 3. Form – Rest.", explain:"The emails are answered quickly."}
+        {type:"gap", q:"The new heat pump ___ (install) last week.", a:["was installed"], hint:"Last week → Past simple. heat pump = Wärmepumpe", explain:"was installed."},
+        {type:"choice", q:"These valves ___ in Germany.", options:["are make","are made","is made"], a:1, hint:"Plural + 3. Form von make.", explain:"Valves = Plural → are; make – made – made."},
+        {type:"gap", q:"The heating system ___ (not / check) last winter.", a:["was not checked","wasn't checked","wasn’t checked"], hint:"Verneinung: was + not + 3. Form.", explain:"The heating system was not (wasn’t) checked last winter."},
+        {type:"truefalse", q:"„The spare parts were send on Monday.“ ist korrekt.", a:false, hint:"Wie lautet die 3. Form von send?", explain:"Falsch: send – sent – sent → were sent."},
+        {type:"choice", q:"Die 3. Form von „cut“ (Rohre ablängen) ist …", options:["cutted","cut","cuted"], a:1, hint:"Alle drei Formen sind gleich.", explain:"cut – cut – cut."},
+        {type:"choice", q:"___ the joints checked for leaks?", options:["Do","Are","Is"], a:1, hint:"Fragen im Passiv beginnen mit der Form von be. joint = Verbindung, leak = Leck", explain:"Are the joints checked …? (joints = Plural)."},
+        {type:"sort", q:"Bring die Wörter in die richtige Reihenfolge.", items:["The","pipes","are","insulated","carefully."], hint:"Subjekt – be – 3. Form – Rest. to insulate = dämmen", explain:"The pipes are insulated carefully."}
       ],
       profi:[
-        {type:"gap", q:"Mistakes ___ (make) when people are tired.", a:["are made"], hint:"Plural, allgemeine Aussage.", explain:"Mistakes are made …"},
-        {type:"choice", q:"The windows ___ by a storm last night.", options:["were broke","were broken","was broken"], a:1, hint:"break – broke – broken; windows = Plural.", explain:"were broken: Plural + 3. Form."},
-        {type:"truefalse", q:"„The meeting was hold in room 4.“ ist korrekt.", a:false, hint:"hold – held – …", explain:"Falsch: hold – held – held → was held."},
-        {type:"gap", q:"The results ___ (not / know) yet.", a:["are not known","aren't known","aren’t known"], hint:"know – knew – known; results = Plural.", explain:"The results are not known yet."},
-        {type:"sort", q:"Bilde die Frage.", items:["Where","are","the","spare parts","kept?"], hint:"Fragewort – be – Subjekt – 3. Form.", explain:"Where are the spare parts kept?"},
+        {type:"gap", q:"Leaks ___ (often / cause) by bad joints.", a:["are often caused"], hint:"„often“ steht zwischen be und der 3. Form.", explain:"Leaks are often caused by bad joints."},
+        {type:"choice", q:"The water meter ___ by frost last winter.", options:["was broke","was broken","were broken"], a:1, hint:"break – broke – broken; meter = Singular.", explain:"was broken: Singular + 3. Form."},
+        {type:"truefalse", q:"„The gas pipe was hold by two brackets.“ ist korrekt.", a:false, hint:"hold – held – …", explain:"Falsch: hold – held – held → was held."},
+        {type:"gap", q:"The causes of the fault ___ (not / know) yet.", a:["are not known","aren't known","aren’t known"], hint:"know – knew – known; causes = Plural.", explain:"The causes are not known yet."},
+        {type:"sort", q:"Bilde die Frage.", items:["Where","are","the","fittings","kept?"], hint:"Fragewort – be – Subjekt – 3. Form. fittings = Formstücke", explain:"Where are the fittings kept?"},
         {type:"choice", q:"Welche 3. Form ist FALSCH?", options:["written","drived","taken"], a:1, hint:"drive ist unregelmäßig.", explain:"drive – drove – driven (nicht „drived“)."},
-        {type:"gap", q:"The building ___ (design) by a famous architect in 1990.", a:["was designed"], hint:"In 1990 → Past simple.", explain:"was designed."}
+        {type:"gap", q:"This house ___ (heat) by an oil boiler until 2015.", a:["was heated"], hint:"Until 2015 → Past simple.", explain:"was heated."}
       ]},
     { id:"zeiten", icon:"⏱️", title:"Zeitformen im Passiv", sub:"present · past · perfect · future · modal",
       basis:[
-        {type:"choice", q:"The trucks ___ every day. (present simple)", options:["are loaded","were loaded","will be loaded"], a:0, hint:"Every day → Gegenwart.", explain:"Present simple passive: are loaded."},
-        {type:"choice", q:"The contract ___ last month.", options:["is signed","was signed","has been signed"], a:1, hint:"Last month → Past simple.", explain:"was signed."},
-        {type:"gap", q:"The parcel ___ (deliver) tomorrow. (will-future)", a:["will be delivered"], hint:"will + be + 3. Form.", explain:"will be delivered."},
+        {type:"choice", q:"The filters ___ every month. (present simple)", options:["are cleaned","were cleaned","will be cleaned"], a:0, hint:"Every month → Gegenwart.", explain:"Present simple passive: are cleaned."},
+        {type:"choice", q:"The maintenance contract ___ last month.", options:["is signed","was signed","has been signed"], a:1, hint:"Last month → Past simple. maintenance = Wartung", explain:"was signed."},
+        {type:"gap", q:"The new radiators ___ (deliver) tomorrow. (will-future)", a:["will be delivered"], hint:"will + be + 3. Form.", explain:"will be delivered."},
         {type:"truefalse", q:"„has been repaired“ ist Present Perfect Passiv.", a:true, hint:"has/have + been + 3. Form.", explain:"Richtig: has been + repaired."},
-        {type:"choice", q:"The machine can ___ by one person.", options:["operate","be operated","operated"], a:1, hint:"Modalverb + be + 3. Form.", explain:"can be operated."},
-        {type:"gap", q:"The report has ___ (finish).", a:["been finished"], hint:"Present perfect passive: has + been + 3. Form.", explain:"The report has been finished."}
+        {type:"choice", q:"The valve can ___ by hand.", options:["open","be opened","opened"], a:1, hint:"Modalverb + be + 3. Form.", explain:"can be opened."},
+        {type:"gap", q:"The pressure test has ___ (complete).", a:["been completed"], hint:"Present perfect passive: has + been + 3. Form.", explain:"The pressure test has been completed."}
       ],
       standard:[
-        {type:"gap", q:"The new staff ___ (train) next week. (will-future)", a:["will be trained"], hint:"will + be + 3. Form.", explain:"will be trained."},
-        {type:"gap", q:"All orders ___ (process) since Monday. (present perfect)", a:["have been processed"], hint:"Since → Present perfect; orders = Plural.", explain:"have been processed."},
-        {type:"choice", q:"The safety rules must ___ .", options:["be followed","been followed","follow"], a:0, hint:"must + be + 3. Form.", explain:"must be followed."},
-        {type:"choice", q:"The goods ___ yesterday.", options:["have been checked","were checked","are checked"], a:1, hint:"Signalwort „yesterday“.", explain:"Yesterday → Past simple: were checked."},
-        {type:"truefalse", q:"„The car is being repaired at the moment.“ ist Present Progressive Passiv.", a:true, hint:"am/is/are + being + 3. Form.", explain:"Richtig: is being repaired."},
-        {type:"sort", q:"Bring die Wörter in die richtige Reihenfolge.", items:["The","customers","will","be","informed","by email."], hint:"will + be + 3. Form.", explain:"The customers will be informed by email."}
+        {type:"gap", q:"The apprentices ___ (train) on the heat pump next week. (will-future)", a:["will be trained"], hint:"will + be + 3. Form.", explain:"will be trained."},
+        {type:"gap", q:"All bathrooms ___ (renovate) since March. (present perfect)", a:["have been renovated"], hint:"Since → Present perfect; bathrooms = Plural.", explain:"have been renovated."},
+        {type:"choice", q:"The safety rules must ___ on every site.", options:["be followed","been followed","follow"], a:0, hint:"must + be + 3. Form. site = Baustelle", explain:"must be followed."},
+        {type:"choice", q:"The water pipes ___ yesterday.", options:["have been flushed","were flushed","are flushed"], a:1, hint:"Signalwort „yesterday“. to flush = spülen", explain:"Yesterday → Past simple: were flushed."},
+        {type:"truefalse", q:"„The boiler is being replaced at the moment.“ ist Present Progressive Passiv.", a:true, hint:"am/is/are + being + 3. Form.", explain:"Richtig: is being replaced."},
+        {type:"sort", q:"Bring die Wörter in die richtige Reihenfolge.", items:["The","customer","will","be","informed","by phone."], hint:"will + be + 3. Form.", explain:"The customer will be informed by phone."}
       ],
       profi:[
-        {type:"gap", q:"The new road ___ (build) at the moment. (present progressive)", a:["is being built"], hint:"is + being + 3. Form.", explain:"is being built."},
-        {type:"gap", q:"The documents ___ (sign) before the meeting started. (past perfect)", a:["had been signed"], hint:"had + been + 3. Form.", explain:"had been signed."},
-        {type:"choice", q:"The problem should ___ as soon as possible.", options:["be solve","be solved","been solved"], a:1, hint:"should + be + 3. Form.", explain:"should be solved."},
-        {type:"choice", q:"Our warehouse ___ twice since 2020.", options:["was extended","has been extended","is extended"], a:1, hint:"Since → Present perfect.", explain:"has been extended."},
-        {type:"truefalse", q:"„The parts will delivered tomorrow.“ ist korrekt.", a:false, hint:"Es fehlt ein Wort.", explain:"Falsch: will BE delivered."},
-        {type:"gap", q:"The machine ___ (service) when the alarm went off. (past progressive)", a:["was being serviced"], hint:"was + being + 3. Form.", explain:"was being serviced."},
-        {type:"sort", q:"Bring die Wörter in die richtige Reihenfolge.", items:["The","order","has","not","been","confirmed","yet."], hint:"has + not + been + 3. Form.", explain:"The order has not been confirmed yet."}
+        {type:"gap", q:"The new heating system ___ (install) at the moment. (present progressive)", a:["is being installed"], hint:"is + being + 3. Form.", explain:"is being installed."},
+        {type:"gap", q:"The water ___ (turn off) before the work started. (past perfect)", a:["had been turned off"], hint:"had + been + 3. Form.", explain:"had been turned off."},
+        {type:"choice", q:"The leak should ___ as soon as possible.", options:["be repair","be repaired","been repaired"], a:1, hint:"should + be + 3. Form.", explain:"should be repaired."},
+        {type:"choice", q:"Our workshop ___ twice since 2020.", options:["was extended","has been extended","is extended"], a:1, hint:"Since → Present perfect.", explain:"has been extended."},
+        {type:"truefalse", q:"„The radiators will delivered tomorrow.“ ist korrekt.", a:false, hint:"Es fehlt ein Wort.", explain:"Falsch: will BE delivered."},
+        {type:"gap", q:"The boiler ___ (service) when the alarm went off. (past progressive)", a:["was being serviced"], hint:"was + being + 3. Form.", explain:"was being serviced."},
+        {type:"sort", q:"Bring die Wörter in die richtige Reihenfolge.", items:["The","heating","has","not","been","repaired","yet."], hint:"has + not + been + 3. Form.", explain:"The heating has not been repaired yet."}
       ]},
     { id:"umformen", icon:"🔄", title:"Aktiv → Passiv", sub:"Objekt nach vorn · by-agent",
       basis:[
-        {type:"choice", q:"Aktiv: „The mechanic repairs the car.“ → Passiv:", options:["The car is repaired by the mechanic.","The car repairs the mechanic.","The mechanic is repaired by the car."], a:0, hint:"Das Objekt (the car) wird Subjekt.", explain:"The car is repaired by the mechanic."},
-        {type:"gap", q:"Aktiv: „Tom writes the report.“ → The report ___ by Tom.", a:["is written"], hint:"Present simple → is + 3. Form.", explain:"The report is written by Tom."},
-        {type:"truefalse", q:"Im Passiv wird das Objekt des Aktivsatzes zum Subjekt.", a:true, hint:"The car (Objekt) → The car is repaired.", explain:"Richtig."},
-        {type:"choice", q:"Aktiv: „Anna opened the shop.“ → The shop ___ by Anna.", options:["is opened","was opened","opened"], a:1, hint:"Die Zeitform bleibt gleich: opened = Past simple.", explain:"was opened."},
-        {type:"gap", q:"Aktiv: „They clean the office every day.“ → The office ___ every day.", a:["is cleaned"], hint:"„They“ lässt man im Passiv weg.", explain:"The office is cleaned every day."},
-        {type:"choice", q:"Mit welchem Wort nennt man im Passiv, wer etwas tut?", options:["by","from","of"], a:0, hint:"… by the mechanic.", explain:"by + handelnde Person (by-agent)."}
+        {type:"choice", q:"Aktiv: „The fitter repairs the boiler.“ → Passiv:", options:["The boiler is repaired by the fitter.","The boiler repairs the fitter.","The fitter is repaired by the boiler."], a:0, hint:"Das Objekt (the boiler) wird Subjekt.", explain:"The boiler is repaired by the fitter."},
+        {type:"gap", q:"Aktiv: „Tom writes the service report.“ → The service report ___ by Tom.", a:["is written"], hint:"Present simple → is + 3. Form.", explain:"The service report is written by Tom."},
+        {type:"truefalse", q:"Im Passiv wird das Objekt des Aktivsatzes zum Subjekt.", a:true, hint:"the boiler (Objekt) → The boiler is repaired.", explain:"Richtig."},
+        {type:"choice", q:"Aktiv: „Anna replaced the tap.“ → The tap ___ by Anna.", options:["is replaced","was replaced","replaced"], a:1, hint:"Die Zeitform bleibt gleich: replaced = Past simple. tap = Wasserhahn", explain:"was replaced."},
+        {type:"gap", q:"Aktiv: „They check the gas meter every year.“ → The gas meter ___ every year.", a:["is checked"], hint:"„They“ lässt man im Passiv weg.", explain:"The gas meter is checked every year."},
+        {type:"choice", q:"Mit welchem Wort nennt man im Passiv, wer etwas tut?", options:["by","from","of"], a:0, hint:"… by the fitter.", explain:"by + handelnde Person (by-agent)."}
       ],
       standard:[
-        {type:"gap", q:"Aktiv: „The boss sent the emails.“ → The emails ___ by the boss.", a:["were sent"], hint:"Past simple, Plural.", explain:"The emails were sent by the boss."},
-        {type:"choice", q:"Aktiv: „Someone has stolen my tools.“ → Passiv:", options:["My tools have been stolen.","My tools has been stolen.","My tools were stealing."], a:0, hint:"tools = Plural; Present perfect bleibt.", explain:"My tools have been stolen."},
+        {type:"gap", q:"Aktiv: „The boss sent the quotes.“ → The quotes ___ by the boss.", a:["were sent"], hint:"Past simple, Plural. quote = Angebot", explain:"The quotes were sent by the boss."},
+        {type:"choice", q:"Aktiv: „Someone has stolen our tools from the van.“ → Passiv:", options:["Our tools have been stolen from the van.","Our tools has been stolen from the van.","Our tools were stealing from the van."], a:0, hint:"tools = Plural; Present perfect bleibt.", explain:"Our tools have been stolen from the van."},
         {type:"truefalse", q:"„by someone“ oder „by people“ lässt man im Passiv meist weg.", a:true, hint:"Bringt die Info etwas?", explain:"Richtig: unwichtige oder unbekannte Personen nennt man nicht."},
-        {type:"gap", q:"Aktiv: „We will deliver the goods on Friday.“ → The goods ___ on Friday.", a:["will be delivered"], hint:"will + be + 3. Form.", explain:"The goods will be delivered on Friday."},
-        {type:"choice", q:"Aktiv: „The trainer explains the machine to the apprentices.“ → The machine ___ to the apprentices.", options:["is explained","was explained","explains"], a:0, hint:"Zeitform: explains = Present simple.", explain:"is explained."},
-        {type:"sort", q:"Forme ins Passiv um: „The company employs 200 people.“", items:["200 people","are","employed","by","the company."], hint:"Objekt nach vorn.", explain:"200 people are employed by the company."}
+        {type:"gap", q:"Aktiv: „We will install the shower on Friday.“ → The shower ___ on Friday.", a:["will be installed"], hint:"will + be + 3. Form.", explain:"The shower will be installed on Friday."},
+        {type:"choice", q:"Aktiv: „The trainer explains the control unit to the apprentices.“ → The control unit ___ to the apprentices.", options:["is explained","was explained","explains"], a:0, hint:"Zeitform: explains = Present simple. control unit = Regelung", explain:"is explained."},
+        {type:"sort", q:"Forme ins Passiv um: „The company employs 40 fitters.“", items:["40 fitters","are","employed","by","the company."], hint:"Objekt nach vorn.", explain:"40 fitters are employed by the company."}
       ],
       profi:[
-        {type:"gap", q:"Aktiv: „They are painting the workshop.“ → The workshop ___.", a:["is being painted"], hint:"Verlaufsform: is + being + 3. Form.", explain:"The workshop is being painted."},
-        {type:"gap", q:"Aktiv: „You must wear safety glasses.“ → Safety glasses ___.", a:["must be worn"], hint:"wear – wore – worn.", explain:"Safety glasses must be worn."},
-        {type:"choice", q:"Aktiv: „The manager gave the apprentice a certificate.“ → Passiv (Person als Subjekt):", options:["The apprentice was given a certificate.","The apprentice was gave a certificate.","The apprentice gave a certificate."], a:0, hint:"give – gave – given.", explain:"The apprentice was given a certificate."},
-        {type:"choice", q:"Aktiv: „Nobody has answered the phone.“ → Passiv:", options:["The phone has not been answered.","The phone has been not answered by nobody.","The phone has answered nobody."], a:0, hint:"„Nobody“ wird zu „not“.", explain:"The phone has not been answered."},
-        {type:"truefalse", q:"„People say that the company is moving.“ → „The company is said to be moving.“ ist korrekt.", a:true, hint:"Typisch für Berichte: is said to …", explain:"Richtig: is said to + Infinitiv."},
-        {type:"gap", q:"Aktiv: „They had finished the job before noon.“ → The job ___ before noon.", a:["had been finished"], hint:"Past perfect: had + been + 3. Form.", explain:"The job had been finished before noon."},
-        {type:"sort", q:"Passiv: „Someone will collect the rubbish tomorrow.“", items:["The rubbish","will","be","collected","tomorrow."], hint:"will + be + 3. Form.", explain:"The rubbish will be collected tomorrow."}
+        {type:"gap", q:"Aktiv: „They are fitting the new radiators.“ → The new radiators ___.", a:["are being fitted"], hint:"Verlaufsform: are + being + 3. Form.", explain:"The new radiators are being fitted."},
+        {type:"gap", q:"Aktiv: „You must wear safety glasses when you weld.“ → Safety glasses ___ when you weld.", a:["must be worn"], hint:"wear – wore – worn. to weld = schweißen", explain:"Safety glasses must be worn …"},
+        {type:"choice", q:"Aktiv: „The master craftsman gave the apprentice a new task.“ → Passiv (Person als Subjekt):", options:["The apprentice was given a new task.","The apprentice was gave a new task.","The apprentice gave a new task."], a:0, hint:"give – gave – given.", explain:"The apprentice was given a new task."},
+        {type:"choice", q:"Aktiv: „Nobody has tested the smoke detector.“ → Passiv:", options:["The smoke detector has not been tested.","The smoke detector has been not tested by nobody.","The smoke detector has tested nobody."], a:0, hint:"„Nobody“ wird zu „not“.", explain:"The smoke detector has not been tested."},
+        {type:"truefalse", q:"„People say that heat pumps are the future.“ → „Heat pumps are said to be the future.“ ist korrekt.", a:true, hint:"Typisch für Berichte: are said to …", explain:"Richtig: are said to + Infinitiv."},
+        {type:"gap", q:"Aktiv: „They had flushed the pipes before noon.“ → The pipes ___ before noon.", a:["had been flushed"], hint:"Past perfect: had + been + 3. Form.", explain:"The pipes had been flushed before noon."},
+        {type:"sort", q:"Passiv: „Someone will collect the old boiler tomorrow.“", items:["The old boiler","will","be","collected","tomorrow."], hint:"will + be + 3. Form.", explain:"The old boiler will be collected tomorrow."}
       ]},
-    { id:"betrieb", icon:"🏭", title:"Passiv im Betrieb", sub:"Abläufe · E-Mails · Schilder",
+    { id:"betrieb", icon:"🏗️", title:"Auf der Baustelle", sub:"Abläufe · Kunden-Mails · Sicherheit",
       basis:[
-        {type:"choice", q:"Prozessbeschreibung: First, the wood ___ .", options:["is cut","cuts","cutting"], a:0, hint:"Der Vorgang ist wichtig, nicht die Person.", explain:"First, the wood is cut. (cut – cut – cut)"},
-        {type:"gap", q:"E-Mail: Your order ___ (ship) yesterday.", a:["was shipped"], hint:"Yesterday → was + 3. Form.", explain:"Your order was shipped yesterday."},
-        {type:"truefalse", q:"In Prozessbeschreibungen nimmt man oft das Passiv, weil der Vorgang wichtiger ist als die Person.", a:true, hint:"Wer schneidet das Holz? Egal!", explain:"Richtig."},
-        {type:"choice", q:"Schild in der Werkstatt: „Smoking is not ___ .“", options:["allow","allowed","allowing"], a:1, hint:"is + 3. Form.", explain:"Smoking is not allowed."},
-        {type:"gap", q:"Visitors ___ (ask) to wait at the reception.", a:["are asked"], hint:"Visitors = Plural.", explain:"Visitors are asked to wait …"},
-        {type:"choice", q:"„Breakfast is served from 7 to 10.“ Wer serviert?", options:["Wird nicht gesagt, ist unwichtig.","Die Gäste.","Der Frühstücksraum."], a:0, hint:"Gibt es ein „by …“?", explain:"Im Passiv bleibt die handelnde Person oft ungenannt."}
+        {type:"choice", q:"Arbeitsablauf: First, the pipe ___ to length.", options:["is cut","cuts","cutting"], a:0, hint:"Der Vorgang ist wichtig, nicht die Person.", explain:"First, the pipe is cut to length. (cut – cut – cut)"},
+        {type:"gap", q:"E-Mail: Your new boiler ___ (install) yesterday.", a:["was installed"], hint:"Yesterday → was + 3. Form.", explain:"Your new boiler was installed yesterday."},
+        {type:"truefalse", q:"In Arbeitsabläufen nimmt man oft das Passiv, weil der Vorgang wichtiger ist als die Person.", a:true, hint:"Wer schneidet das Rohr? Egal!", explain:"Richtig."},
+        {type:"choice", q:"Schild auf der Baustelle: „Smoking is not ___ .“", options:["allow","allowed","allowing"], a:1, hint:"is + 3. Form.", explain:"Smoking is not allowed."},
+        {type:"gap", q:"Customers ___ (ask) to turn off the water before we arrive.", a:["are asked"], hint:"Customers = Plural.", explain:"Customers are asked to turn off the water …"},
+        {type:"choice", q:"„The heating is checked once a year.“ Wer prüft?", options:["Wird nicht gesagt, ist unwichtig.","Die Heizung.","Der Kunde."], a:0, hint:"Gibt es ein „by …“?", explain:"Im Passiv bleibt die handelnde Person oft ungenannt."}
       ],
       standard:[
-        {type:"sort", q:"Bring den Ablauf in die richtige Reihenfolge.", items:["The order is received.","The goods are packed.","The parcel is shipped.","The invoice is paid."], hint:"Vom Eingang der Bestellung bis zur Bezahlung.", explain:"received → packed → shipped → paid."},
-        {type:"gap", q:"Please note: The office ___ (close) on 24 December. (will-future)", a:["will be closed"], hint:"will + be + 3. Form.", explain:"The office will be closed on 24 December."},
-        {type:"choice", q:"E-Mail: „We are sorry that your order ___ yet.“", options:["has not been delivered","has not delivered","is not deliver"], a:0, hint:"yet → Present perfect.", explain:"has not been delivered."},
-        {type:"gap", q:"Then the metal ___ (heat) to 800 °C.", a:["is heated"], hint:"Prozessbeschreibung: Present simple passive.", explain:"Then the metal is heated to 800 °C."},
-        {type:"truefalse", q:"„All visitors must be registered at the gate.“ ist korrekt.", a:true, hint:"must + be + 3. Form.", explain:"Richtig."},
-        {type:"choice", q:"Anleitung: „The protective cover must ___ before use.“", options:["be remove","be removed","removed"], a:1, hint:"must + be + 3. Form.", explain:"must be removed."}
+        {type:"sort", q:"Heizkörper tauschen: Bring die Schritte in die richtige Reihenfolge.", items:["The old radiator is removed.","The new radiator is mounted.","The system is filled with water.","The radiator is bled."], hint:"Erst ab, dann dran, dann füllen, dann entlüften.", explain:"removed → mounted → filled → bled."},
+        {type:"gap", q:"Please note: Our office ___ (close) on 24 December. (will-future)", a:["will be closed"], hint:"will + be + 3. Form.", explain:"Our office will be closed on 24 December."},
+        {type:"choice", q:"E-Mail: „We are sorry that the spare part ___ yet.“", options:["has not been delivered","has not delivered","is not deliver"], a:0, hint:"yet → Present perfect.", explain:"has not been delivered."},
+        {type:"gap", q:"Then the joint ___ (solder).", a:["is soldered"], hint:"Arbeitsablauf: Present simple passive. to solder = löten", explain:"Then the joint is soldered."},
+        {type:"truefalse", q:"„All gas pipes must be tested for leaks.“ ist korrekt.", a:true, hint:"must + be + 3. Form.", explain:"Richtig."},
+        {type:"choice", q:"Anleitung: „The power supply must ___ before maintenance.“", options:["be disconnect","be disconnected","disconnected"], a:1, hint:"must + be + 3. Form. power supply = Stromversorgung", explain:"must be disconnected."}
       ],
       profi:[
-        {type:"gap", q:"Your complaint ___ (forward) to our technical department. (present perfect)", a:["has been forwarded"], hint:"has + been + 3. Form.", explain:"Your complaint has been forwarded …"},
-        {type:"choice", q:"Prüfbericht: „During the inspection, three faults ___ .“", options:["were found","were finded","have found"], a:0, hint:"find – found – found.", explain:"three faults were found."},
-        {type:"gap", q:"The machine must ___ (switch off) before cleaning.", a:["be switched off"], hint:"must + be + 3. Form + off.", explain:"The machine must be switched off before cleaning."},
-        {type:"sort", q:"Prozess in der Bäckerei: Bring die Schritte in die richtige Reihenfolge.", items:["The flour is mixed with water.","The dough is left to rise.","The bread is baked.","The bread is sold."], hint:"Vom Mehl bis zum Verkauf.", explain:"mixed → left to rise → baked → sold."},
-        {type:"truefalse", q:"„The new apprentices are being shown around the company today.“ ist korrekt.", a:true, hint:"are + being + 3. Form (show – showed – shown).", explain:"Richtig: Present progressive passive."},
-        {type:"choice", q:"Welcher Satz klingt in einer Geschäfts-E-Mail am professionellsten?", options:["We messed up your order.","A mistake was made with your order.","Somebody made your order wrong."], a:1, hint:"Passiv wirkt sachlich und höflich.", explain:"A mistake was made: sachlich, ohne Schuldzuweisung."},
-        {type:"gap", q:"It ___ (expect) that prices will rise next year.", a:["is expected"], hint:"It is + 3. Form + that …", explain:"It is expected that …"}
+        {type:"gap", q:"Your complaint ___ (forward) to our customer service. (present perfect)", a:["has been forwarded"], hint:"has + been + 3. Form. complaint = Beschwerde", explain:"Your complaint has been forwarded …"},
+        {type:"choice", q:"Wartungsbericht: „During the maintenance, two leaks ___ .“", options:["were found","were finded","have found"], a:0, hint:"find – found – found.", explain:"two leaks were found."},
+        {type:"gap", q:"The gas supply must ___ (shut off) before work begins.", a:["be shut off"], hint:"must + be + 3. Form + off (shut – shut – shut).", explain:"The gas supply must be shut off before work begins."},
+        {type:"sort", q:"Druckprüfung: Bring die Schritte in die richtige Reihenfolge.", items:["The pipes are closed off.","The system is filled with water.","The pressure is raised to test level.","The gauge is checked for pressure drops."], hint:"Erst verschließen, dann füllen, dann Druck aufbauen, dann ablesen. gauge = Manometer", explain:"closed off → filled → pressure raised → gauge checked."},
+        {type:"truefalse", q:"„The apprentices are being shown how the heat pump works.“ ist korrekt.", a:true, hint:"are + being + 3. Form (show – showed – shown).", explain:"Richtig: Present progressive passive."},
+        {type:"choice", q:"Welcher Satz klingt in einer E-Mail an Kunden am professionellsten?", options:["We messed up your installation.","A mistake was made during the installation.","Somebody did your installation wrong."], a:1, hint:"Passiv wirkt sachlich und höflich.", explain:"A mistake was made: sachlich, ohne Schuldzuweisung."},
+        {type:"gap", q:"It ___ (expect) that more heat pumps will be installed next year.", a:["is expected"], hint:"It is + 3. Form + that …", explain:"It is expected that …"}
       ]}
   ],
   cheatsheet: [
-    {title:"So bildest du das Passiv", rows:[["Regel","Form von be + 3. Form (past participle)"],["Beispiel","The car is repaired."],["Wer handelt?","… by the mechanic (nur wenn wichtig)"]]},
-    {title:"Zeitformen", rows:[["Present simple","am/is/are + 3. Form","The parts are checked."],["Past simple","was/were + 3. Form","The parts were checked."],["Present perfect","has/have been + 3. Form","The parts have been checked."],["will-future","will be + 3. Form","The parts will be checked."],["Modalverb","can/must/should be + 3. Form","The parts must be checked."],["Present progressive","am/is/are being + 3. Form","The parts are being checked."],["Past perfect","had been + 3. Form","The parts had been checked."]]},
+    {title:"So bildest du das Passiv", rows:[["Regel","Form von be + 3. Form (past participle)"],["Beispiel","The boiler is serviced."],["Wer handelt?","… by the fitter (nur wenn wichtig)"]]},
+    {title:"Zeitformen", rows:[["Present simple","am/is/are + 3. Form","The pipes are checked."],["Past simple","was/were + 3. Form","The pipes were checked."],["Present perfect","has/have been + 3. Form","The pipes have been checked."],["will-future","will be + 3. Form","The pipes will be checked."],["Modalverb","can/must/should be + 3. Form","The pipes must be checked."],["Present progressive","am/is/are being + 3. Form","The pipes are being checked."],["Past perfect","had been + 3. Form","The pipes had been checked."]]},
     {title:"Aktiv → Passiv in 4 Schritten", rows:[["1.","Objekt des Aktivsatzes wird Subjekt"],["2.","Zeitform übernehmen und passende Form von be wählen"],["3.","Verb in die 3. Form setzen"],["4.","Handelnde Person mit by anhängen oder weglassen"]]},
-    {title:"Wichtige 3. Formen", rows:[["build – built","send – sent","make – made"],["write – written","take – taken","give – given"],["choose – chosen","hold – held","steal – stolen"],["break – broken","know – known","wear – worn"]]},
-    {title:"Wann nutze ich das Passiv im Beruf?", rows:[["Abläufe beschreiben","The wood is cut."],["Höfliche E-Mails","A mistake was made."],["Schilder und Regeln","Smoking is not allowed."]]}
+    {title:"Wichtige 3. Formen", rows:[["lay – laid","cut – cut","bleed – bled"],["send – sent","make – made","find – found"],["write – written","take – taken","give – given"],["hold – held","shut – shut","wear – worn"]]},
+    {title:"Fachwörter", rows:[["boiler","Heizkessel"],["heat pump","Wärmepumpe"],["radiator","Heizkörper"],["valve","Ventil"],["joint","Verbindung, Lötstelle"],["leak","Leck, Undichtigkeit"],["to bleed","entlüften"],["to solder / to weld","löten / schweißen"],["to flush","spülen"],["pressure test / gauge","Druckprüfung / Manometer"]]},
+    {title:"Wann nutze ich das Passiv im Beruf?", rows:[["Arbeitsabläufe","The pipe is cut to length."],["Kunden-E-Mails","A mistake was made."],["Schilder und Sicherheit","Smoking is not allowed."]]}
   ],
   wrongMsgs: ["Knapp daneben, schau dir den Tipp an!","Fast! Versuch’s noch einmal.","Kein Problem, Fehler sind zum Lernen da.","Nicht ganz. Du schaffst das!","Prüf die Zeitform und die 3. Form."],
-  rightMsgs: ["Richtig! 🎉","Stark! 💪","Genau so! ✅","Super gemacht! ⭐","Volltreffer! 🎯"],
+  rightMsgs: ["Richtig! 🎉","Dicht wie ’ne Lötstelle! 💪","Genau so! ✅","Super gemacht! ⭐","Volltreffer! 🎯"],
   levelNames: ["Neuling","Azubi","Azubi mit Plan","Fachkraft","Profi","Meister:in","Passiv-Legende"]
 };
 /* ===================== Ende CONFIG – ab hier Technik ===================== */
