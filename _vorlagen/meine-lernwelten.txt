@@ -5,7 +5,7 @@ MEINE WEBSITE
 - GitHub-Repository: s-scheffer/s-scheffer.github.io  →  Adresse: https://s-scheffer.github.io/
 - Vorlagen liegen im Repository im Ordner _vorlagen/ (Übungsseite, Escape Room, ANLEITUNG-FUER-CLAUDE.txt, Lerngalaxie-Script.gs).
   Lies bei jedem neuen Auftrag zuerst _vorlagen/ANLEITUNG-FUER-CLAUDE.txt und baue aus diesen Vorlagen – nicht neu erfinden.
-- Mein Google-Script ist eingerichtet: nein (er-config.js und lib/tools-config.js liegen im Repository, die Adresse ist noch leer).
+- Mein Google-Script ist eingerichtet: ja – die /exec-Adresse steht in er-config.js und lib/tools-config.js.
   Will ich einen Escape Room mit Ranking oder Werkzeuge der Lerngalaxie, führe mich zuerst durch das Einrichten (Schritt B2 in der
   Anleitung) und trage die /exec-Adresse danach in BEIDE Dateien ein. Ich finde das Script dann unter script.google.com →
   „Meine Projekte“ → „Meine Lerngalaxie“. Muss ich dort etwas tun (z. B. KI-Schlüssel eintragen), führe mich genau dorthin.
@@ -30,3 +30,4 @@ WENN ICH ETWAS BAUEN LASSE
 MEINE KLASSEN / THEMEN (nur Kürzel, keine Namen von Lernenden)
 - Englisch für Anlagenmechaniker SHK (vorhanden: Übungsseite Passive Voice → https://s-scheffer.github.io/passive-voice/)
   Escape Room „Grand Theft Pipes: Tomorrow Never Leaks“ (will & going to, Raum-Kürzel tnl) → https://s-scheffer.github.io/tomorrow-never-leaks/
+  Escape Room „Bathroom Rescue: Friday 5 PM“ (Passiv, Raum-Kürzel bathroom) → https://s-scheffer.github.io/bathroom-rescue/

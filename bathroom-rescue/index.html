@@ -2663,7 +2663,7 @@ function carSvg(){return '<svg viewBox="0 0 40 60" aria-hidden="true"><rect x="5
 Widgets.drive=function(st,el,ctx){
   const g=st.grid,R=g.length,Cn=g[0].length,names=st.names||{};let start;
   const DIR={U:[-1,0,0],D:[1,0,180],L:[0,-1,270],R:[0,1,90]},LBL={U:"⬆ Up",D:"⬇ Down",L:"⬅ Left",R:"➡ Right"};
-  const picks=[];g.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch==="S")start=[r,c];if("PQF".includes(ch))picks.push({r,c,ch,name:ch==="F"?"döner":names[ch]||"friend"});}));
+  const picks=[];g.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch==="S")start=[r,c];if("PQF".includes(ch))picks.push({r,c,ch,name:ch==="F"?"toolbox":names[ch]||"friend"});}));
   const deco=["🌴","🏢","🏬","🌴","🏨","🌴","🏪"];let prog=[],running=false;
   const cell=(ch,r,c)=>{if(ch==="#")return'<div class="dc wall"><span>'+deco[(r*7+c*3)%deco.length]+"</span></div>";
     if(ch==="G")return'<div class="dc goal"><span>🏁</span></div>';if(ch==="S")return'<div class="dc road start"></div>';
@@ -2696,7 +2696,7 @@ Widgets.drive=function(st,el,ctx){
       r=nr;c=nc;put(r,c);Sfx.step();await wait(RM?110:300);
       const k=r+"_"+c;if(!got.has(k)&&picks.some(p=>p.r===r&&p.c===c)){got.add(k);Sfx.pickup();const pk=$('[data-pk="'+k+'"]',el),ps=$('[data-pas="'+k+'"]',el);if(pk)pk.classList.add("got");if(ps)ps.classList.add("got");}
       if(g[r][c]==="G"&&got.size===picks.length)return end(true);}
-    const miss=picks.filter(p=>!got.has(p.r+"_"+p.c)).map(p=>p.ch==="F"?"the döner":p.name);
+    const miss=picks.filter(p=>!got.has(p.r+"_"+p.c)).map(p=>p.ch==="F"?"the toolbox":p.name);
     return end(false,miss.length?"You forgot to pick up "+miss.join(" and ")+"!":"Your route ended before the 🏁.");};
   return{check(){return{ok:false,correct:0,total:1};},solve(){prog=st.sol.split("");draw();},getState(){return prog.slice();},setState(v){prog=v;draw();}};
 };
@@ -2883,7 +2883,7 @@ Widgets.rotate=function(st,el,ctx){
 /* ---------- crack: guess the 3-number password (green / yellow / grey) ---------- */
 Widgets.crack=function(st,el,ctx){
   const L=st.len||3,MX=st.max||6,code=shuffle(Array.from({length:MX},(_,i)=>i+1)).slice(0,L);let cur=[],hist=[],won=false;
-  el.innerHTML='<div class="crack"><div class="ck-screen"><p class="ck-h">🔐 BRATWURST-CAM · LOGIN</p><div class="ck-hist" id="ckH"></div><div class="ck-cur" id="ckC"></div></div>'+
+  el.innerHTML='<div class="crack"><div class="ck-screen"><p class="ck-h">🔐 BOTCH-CAM · LOGIN</p><div class="ck-hist" id="ckH"></div><div class="ck-cur" id="ckC"></div></div>'+
     '<div class="ck-pad">'+Array.from({length:MX},(_,i)=>'<button type="button" class="btn ghost" data-n="'+(i+1)+'">'+(i+1)+"</button>").join("")+'<button type="button" class="btn ghost" data-del>⌫</button><button type="button" class="btn" data-ok>Enter</button></div>'+
     '<p class="dnd-help ck-key"><span class="k g">3</span> right number, right place · <span class="k y">3</span> right number, wrong place · <span class="k x">3</span> not in the code</p></div>';
   const fbk=gs=>gs.map((n,i)=>n===code[i]?"g":code.includes(n)?"y":"x");
