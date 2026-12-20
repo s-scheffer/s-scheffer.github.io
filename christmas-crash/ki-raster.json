@@ -1,0 +1,35 @@
+{
+ "CONTEXT": "The students are IT trainees (ITA – Informationstechnische Assistenten, vocational upper secondary school in Germany, aged 17–20, CEFR level B2). In an educational Christmas escape room they are on a placement at 'North Pole Logistics', whose systems have been locked by a hacker called Frostbyte. A German backup data centre in Nuremberg (Lebkuchen & Logik GmbH) has sent them the German email below. Their task is MEDIATION (Sprachmittlung): they write an English email to Holly, the Head of IT, who does not speak German. Good mediation keeps only the information Holly needs to decide and act, in the students' own words, adapted to the reader – it does NOT translate word for word and leaves out irrelevant details (three years of cooperation, the night shift's English, the canteen and gingerbread, Christmas greetings).\nKey information (6 points): 1) at 2:12 pm somebody tried to access the Nuremberg servers from the same IP address; the connection was blocked at once. 2) the last backup from 22 December, 11 pm, is clean and contains all delivery addresses and sleigh routes. 3) to restore the backup, Holly must confirm in writing by email – a phone call is not enough (security reasons). 4) the transfer takes about 90 minutes. 5) before the restore, the network must be completely disconnected from the internet, otherwise the attacker could encrypt the backup again. 6) Jana is in the office until 6 pm; after that only the emergency service can be reached.\nThe student text is an email, so a greeting (Dear Holly / Hi Holly) and a closing (Best wishes / Kind regards + name) are expected. A neutral, polite, clear style is right (Holly has to act fast) – short sentences are fine. Times can be written as 2:12 pm / 14:12, 11 pm / 23:00 etc. Do not mark British vs. American spelling as mistakes.",
+ "STORY": " 1  Von: Jana Weber, Rechenzentrum Lebkuchen & Logik GmbH, Nürnberg\n 2  An: die Azubis aus Deutschland bei North Pole Logistics\n 3  Betreff: DRINGEND – Backup für North Pole Logistics\n 4  Hallo zusammen,\n 5  ich bin Jana Weber aus dem Rechenzentrum der Firma Lebkuchen & Logik in Nürnberg. Wir sichern seit drei Jahren die Daten von North Pole Logistics. Leider spricht in unserer Nachtschicht kaum jemand gut Englisch – deshalb schreibe ich euch auf Deutsch. Ihr seid doch die Azubis aus Deutschland, oder?\n 6  Heute um 14:12 Uhr haben unsere Systeme bemerkt, dass jemand versucht hat, auch auf unsere Server zuzugreifen. Der Angriff kam von derselben IP-Adresse wie bei euch. Wir haben die Verbindung sofort gesperrt.\n 7  Die gute Nachricht: Unser letztes Backup von gestern, 22. Dezember, 23:00 Uhr, ist sauber. Darin sind alle Lieferadressen und alle Routen für die Schlitten.\n 8  Damit wir das Backup zu euch zurückspielen dürfen, brauchen wir eine schriftliche Bestätigung eurer IT-Leiterin per E-Mail – ein Anruf reicht aus Sicherheitsgründen leider nicht. Die Übertragung dauert ungefähr 90 Minuten. Ganz wichtig: Vorher muss euer Netzwerk komplett vom Internet getrennt werden, sonst kann der Angreifer das Backup sofort wieder verschlüsseln.\n 9  Unser Kantinenteam lässt übrigens schöne Grüße ausrichten – bei uns gibt es heute Lebkuchen für alle! Ich bin noch bis 18 Uhr im Büro, danach erreicht ihr nur noch den Notdienst.\n10  Viele Grüße und frohe Weihnachten!\n11  Jana",
+ "TEXT_LABEL": "THE GERMAN SOURCE EMAIL",
+ "LEVEL": "ITA upper level (vocational school, IT assistants), CEFR B2",
+ "MAX_CHARS": 3000,
+ "TASKS": {
+  "email": {
+   "instructions": "Write an English email (about 80–150 words) to Holly, the Head of IT, who does not speak German. Tell her the important information from Jana's German email and what she has to do now.",
+   "criteria": [
+    {
+     "id": "content",
+     "label": "Key information",
+     "check": "Contains the important facts for Holly: blocked access attempt from the same IP, clean backup (22 Dec, 11 pm) with addresses and routes, confirmation by email needed (phone not enough), network must be disconnected first, about 90 minutes, Jana until 6 pm. Green = at least 5 of 6 correct, yellow = 3–4 or a fact is wrong/unclear, red = fewer than 3."
+    },
+    {
+     "id": "selection",
+     "label": "Mediation, not translation",
+     "check": "Leaves out irrelevant details (three years, night-shift English, canteen/gingerbread, greetings) and does not translate word for word; uses own words. Yellow if one or two irrelevant details are included or it reads like a literal translation."
+    },
+    {
+     "id": "reader",
+     "label": "Clear for Holly – what to do",
+     "check": "Says why the team is writing, and states clearly what Holly has to do (confirm by email, disconnect the network first, before 6 pm). Logical order, linking words."
+    },
+    {
+     "id": "form",
+     "label": "Email form & register",
+     "check": "Greeting and closing, polite and neutral, no chat language (u, pls), suitable for a boss. Paragraphs or clear structure."
+    }
+   ],
+   "grading": false
+  }
+ }
+}

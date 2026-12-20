@@ -30,4 +30,7 @@ WENN ICH ETWAS BAUEN LASSE
 MEINE KLASSEN / THEMEN (nur Kürzel, keine Namen von Lernenden)
 - Englisch für Anlagenmechaniker SHK (vorhanden: Übungsseite Passive Voice → https://s-scheffer.github.io/passive-voice/)
   Escape Room „Grand Theft Pipes: Tomorrow Never Leaks“ (will & going to, Raum-Kürzel tnl) → https://s-scheffer.github.io/tomorrow-never-leaks/
-  Escape Room „Bathroom Rescue: Friday 5 PM“ (Passiv, Raum-Kürzel bathroom) → https://s-scheffer.github.io/bathroom-rescue/
+  Escape Room „Bathroom Rescue: Friday 5 PM“ (Passiv, Raum-Kürzel bathroom-rescue) → https://s-scheffer.github.io/bathroom-rescue/
+- Englisch ITA-Oberstufe (B2): Weihnachts-Escape-Room „Frostbyte: The Christmas Crash“ (Leseverstehen, Hörverstehen, Mediation DE→EN
+  mit KI-Rückmeldung über christmas-crash/ki-raster.json, mixed grammar; Raum-Kürzel christmas-crash) → https://s-scheffer.github.io/christmas-crash/
+  Startseite: Reiter „💻 Meine ITA-Seiten“ (id "ita").
